@@ -1,0 +1,295 @@
+huc8,name,ai_count
+01020005,Penobscot River,1
+01060001,Presumpscot,2
+01060003,Piscataqua-Salmon Falls,1
+01070005,Concord River,7
+01070006,Merrimack River,6
+01080201,Ashuelot River-Connecticut River,3
+01080205,Outlet Connecticut River,1
+01090001,Charles,21
+01090002,Cape Cod,1
+01090003,Blackstone River,1
+01090004,Narragansett,1
+01100004,Quinnipiac,1
+01100005,Housatonic,4
+01100006,Saugatuck,1
+02020003,Hudson-Hoosic,2
+02020004,Mohawk,3
+02020006,Middle Hudson,9
+02020008,Hudson-Wappinger,1
+02030101,Lower Hudson,8
+02030103,Hackensack-Passaic,20
+02030104,Sandy Hook-Staten Island,3
+02030105,Raritan,13
+02030202,Southern Long Island,1
+02040105,Middle Delaware-Musconetcong,1
+02040106,Lehigh,3
+02040201,Crosswicks-Neshaminy,1
+02040202,Lower Delaware,2
+02040203,Schuylkill,9
+02040205,Brandywine-Christina,4
+02050107,Upper Susquehanna-Lackawanna,1
+02050306,Lower Susquehanna,1
+02060003,Gunpowder-Patapsco,5
+02070008,Middle Potomac-Catoctin,49
+02070009,Monocacy,1
+02070010,Middle Potomac-Anacostia-Occoquan,41
+02070011,Lower Potomac,3
+02080103,Rapidan-Upper Rappahannock,5
+02080106,Pamunkey,2
+02080108,Lynnhaven-Poquoson,1
+02080201,Upper James,1
+02080204,Rivanna,1
+02080206,Lower James,7
+02080207,Appomattox,2
+02080208,Hampton Roads,3
+03010102,Middle Roanoke,1
+03010106,Roanoke Rapids,3
+03010204,Meherrin,1
+03010205,Albemarle,1
+03020201,Upper Neuse,9
+03030002,Haw,4
+03030003,Deep,1
+03040101,Upper Yadkin,2
+03040105,Rocky,3
+03040206,Waccamaw,1
+03050101,Upper Catawba,5
+03050102,South Fork Catawba,2
+03050103,Lower Catawba,15
+03050105,Upper Broad,3
+03050106,Lower Broad,1
+03050107,Tyger,2
+03050109,Saluda,2
+03050110,Congaree,3
+03050201,Cooper,4
+03060101,Seneca,1
+03060106,Middle Savannah,1
+03060203,Canoochee,1
+03070101,Upper Oconee,3
+03070103,Upper Ocmulgee,3
+03080101,Upper St. Johns,5
+03080103,Lower St. Johns,9
+03090101,Kissimmee,4
+03090205,Caloosahatchee,1
+03090206,Florida Southeast Coast,27
+03100101,Peace,2
+03100205,Hillsborough,6
+03100206,Tampa Bay,10
+03120001,Apalachee Bay-St. Marks,2
+03130001,Upper Chattahoochee,21
+03130002,Middle Chattahoochee-Lake Harding,20
+03130003,Middle Chattahoochee-Walter F,1
+03130005,Upper Flint,3
+03150108,Upper Tallapoosa,1
+03150110,Lower Tallapoosa,1
+03150201,Upper Alabama,1
+03160111,Locust,1
+03160112,Upper Black Warrior,2
+03160204,Mobile-Tensaw,2
+03170009,Mississippi Coastal,1
+03180004,Lower Pearl,1
+04010201,St. Louis,2
+04030203,Lake Winnebago,1
+04040001,Little Calumet-Galien,1
+04040002,Pike-Root,4
+04040003,Milwaukee,8
+04050001,St. Joseph,2
+04050004,Upper Grand,4
+04050006,Lower Grand,4
+04080204,Flint,1
+04090003,Clinton,6
+04090004,Detroit,11
+04100002,Raisin,3
+04100005,Upper Maumee,2
+04100007,Auglaize,1
+04100009,Lower Maumee,1
+04100010,Cedar-Portage,1
+04110002,Cuyahoga,9
+04110003,Ashtabula-Chagrin,7
+04120103,Buffalo-Eighteenmile,6
+04130001,Oak Orchard-Twelvemile,1
+04130003,Lower Genesee,4
+04140201,Seneca,3
+04270101,Niagara River,2
+04300103,Winooski River,1
+05010008,Kiskiminetas,1
+05010009,Lower Allegheny,6
+05020005,Lower Monongahela,4
+05030101,Upper Ohio,4
+05030105,Connoquenessing,1
+05030204,Hocking,1
+05040001,Tuscarawas,3
+05040006,Licking,2
+05060001,Upper Scioto,35
+05080002,"Lower Great Miami, Indiana, Ohio",5
+05090201,Ohio Brush-Whiteoak,1
+05090202,Little Miami,5
+05090203,Middle Ohio-Laughery,13
+05100101,Licking,1
+05100205,Lower Kentucky,2
+05120108,Middle Wabash-Little Vermilion,1
+05120110,Sugar,1
+05120201,Upper White,11
+05120206,Upper East Fork White,1
+05130107,Collins,1
+05130201,Lower Cumberland-Old Hickory Lake,3
+05130202,Lower Cumberland-Sycamore,11
+05130204,Harpeth,5
+05130206,Red,2
+05140101,Silver-Little Kentucky,8
+05140102,Salt,1
+05140202,Highland-Pigeon,1
+06010105,Upper French Broad,1
+06010205,"Upper Clinch, Tennessee, Virginia",1
+06010207,Lower Clinch,1
+06020001,Middle Tennessee-Chickamauga,1
+06030001,Guntersville Lake,2
+06030002,Wheeler Lake,9
+07010206,Twin Cities,10
+07020012,Lower Minnesota,11
+07040001,Rush-Vermillion,1
+07040004,Zumbro,1
+07060005,Apple-Plum,1
+07060006,Maquoketa,1
+07070003,Castle Rock,1
+07080101,Copperas-Duck,2
+07080205,Middle Cedar,3
+07080206,Lower Cedar,1
+07090001,Upper Rock,1
+07090002,Middle Rock,5
+07090006,Kishwaukee,2
+07100004,Middle Des Moines,1
+07100006,North Raccoon,5
+07100008,Lake Red Rock,5
+07120003,Chicago,12
+07120004,Des Plaines,26
+07120006,Upper Fox,2
+07120007,Lower Fox,4
+07130003,Lower Illinois-Lake Chautauqua,2
+07140101,Cahokia-Joachim,9
+07140106,Big Muddy,1
+08010211,Horn Lake-Nonconnah,4
+08020203,Lower St. Francis,1
+08050001,Boeuf,1
+08070201,Bayou Sara-Thompson,1
+08070202,Amite,4
+08090203,Eastern Louisiana Coastal,6
+09020204,Lower Sheyenne,1
+10170203,Lower Big Sioux,1
+10180007,Middle North Platte-Casper,1
+10190002,Upper South Platte,2
+10190003,Middle South Platte-Cherry Creek,24
+10190005,St. Vrain,1
+10190009,Crow,4
+10200202,Lower Platte,2
+10200203,Salt,3
+10230006,Big Papillion-Mosquito,17
+10240012,Platte,5
+10270104,"Lower Kansas, Kansas",9
+10300101,Lower Missouri-Crooked,9
+10300102,Lower Missouri-Moreau,1
+10300200,Lower Missouri,1
+11010002,James,1
+11010003,Bull Shoals Lake,1
+11020003,Fountain,1
+11030013,Middle Arkansas-Slate,1
+11050003,Lower Cimarron,1
+11070105,Lower Verdigris,1
+11070209,Lower Neosho,2
+11100103,Coldwater,1
+11100301,Middle North Canadian,1
+11100302,Lower North Canadian,2
+11100303,Deep Fork,2
+11110101,Polecat-Snake,5
+11110102,Dirty-Greenleaf,1
+11110207,Lower Arkansas-Maumelle,2
+11120103,Upper Prairie Dog Town Fork Red,2
+11130105,Pease,1
+11130303,Middle Washita,1
+11140302,Lower Sulpher,1
+11140304,Cross Bayou,1
+12030102,Lower West Fork Trinity,4
+12030103,Elm Fork Trinity,8
+12030104,Denton,3
+12030105,Upper Trinity,14
+12030106,East Fork Trinity,10
+12040101,West Fork San Jacinto,1
+12040102,Spring,3
+12040104,Buffalo-San Jacinto,24
+12060103,Paint,1
+12060202,Middle Brazos-Lake Whitney,1
+12070101,Lower Brazos-Little Brazos,1
+12070201,Leon,2
+12070205,San Gabriel,1
+12080003,Monument-Seminole Draws,1
+12090205,Austin-Travis Lakes,19
+12090301,Lower Colorado-Cummins,2
+12100301,Upper San Antonio,4
+12100302,Medina,9
+12110202,South Corpus Christi Bay,1
+12110208,South Laguna Madre,5
+13020203,Rio Grande-Albuquerque,6
+13030102,El Paso-Las Cruces,1
+13040100,Rio Grande-Fort Quitman,2
+13050003,Tularosa Valley,1
+13080002,San Ambrosia-Santa Isabel,2
+15010008,Upper Virgin,1
+15010015,Las Vegas Wash,15
+15040003,Animas Valley,1
+15050100,Middle Gila,18
+15050301,Upper Santa Cruz,4
+15060106,Lower Salt,15
+15070101,Lower Gila-Painted Rock Reservoir,1
+15070102,Agua Fria,8
+16020102,Lower Weber,1
+16020201,Utah Lake,4
+16020203,Provo,1
+16020204,Jordan,17
+16050102,Truckee,8
+17010204,Middle Clark Fork,1
+17010303,Coeur d'Alene Lake,1
+17010305,Upper Spokane,5
+17010306,Hangman,1
+17020010,Upper Columbia-Entiat,2
+17020015,Lower Crab,5
+17020016,Upper Columbia-Priest Rapids,1
+17050114,Lower Boise,6
+17070101,Middle Columbia-Lake Wallula,18
+17070103,Umatilla,8
+17070105,Middle Columbia-Hood,2
+17070301,Upper Deschutes,3
+17070305,Lower Crooked,3
+17090010,Tualatin,24
+17090012,Lower Willamette,6
+17100304,Coos,1
+17110004,Nooksack,1
+17110012,Lake Washington,14
+17110013,Duwamish,10
+17110014,Puyallup,1
+17110019,Puget Sound,3
+18010108,Big-Navarro-Garcia,2
+18010110,Russian,1
+18020111,Lower American,8
+18020159,Honcut Headwaters-Lower Feather,1
+18020161,Upper Coon-Upper Auburn,4
+18020163,Lower Sacramento,5
+18030003,Middle Kern-Upper Tehachapi-Grapevine,4
+18030007,Upper Kaweah,1
+18030009,Upper Dry,4
+18040003,San Joaquin Delta,1
+18040010,Upper Stanislaus,1
+18050002,San Pablo Bay,3
+18050003,Coyote,28
+18050004,San Francisco Bay,7
+18060006,Central Coastal,1
+18060008,Santa Maria,1
+18060013,Santa Barbara Coastal,1
+18070103,Calleguas,1
+18070104,Santa Monica Bay,9
+18070105,Los Angeles,15
+18070106,San Gabriel,13
+18070201,Seal Beach,2
+18070203,Santa Ana,3
+18070204,Newport Bay,7
+18070304,San Diego,13
+18100201,Whitewater River,1
