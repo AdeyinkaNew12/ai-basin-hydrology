@@ -12,6 +12,7 @@ authors:
     given-names: "Jonathan M."
     affiliation: "The University of Alabama"
 
-version: "v1.2.0"
+version: "v1.2.1"
 date-released: 2026-11-21
+doi: "10.5281/zenodo.24413874"
 repository-code: "https://github.com/AdeyinkaNew12/ai-basin-hydrology"
