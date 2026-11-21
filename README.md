@@ -5,7 +5,8 @@ This repository contains the Python workflows supporting the manuscript *Water R
 
 The archived software releases are available through Zenodo:
 
-[![DOI](https://zenodo.org/badge/1217127610.svg)](https://doi.org/10.5281/zenodo.21780447)
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24413874.svg)](https://doi.org/10.5281/zenodo.24413874)
 
 The study evaluates the water resource settings of artificial intelligence (AI) data centers relative to power plants and Toxics Release Inventory (TRI) facilities across the contiguous United States (CONUS).
 
