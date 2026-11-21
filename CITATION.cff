@@ -1,13 +1,17 @@
+
 cff-version: 1.2.0
-title: "AI Data-Center Hydrographic and Hydrologic Analysis Workflow"
+message: "If you use this software, please cite it as below."
+title: "Water Resource Settings of AI Data Centers and Implications for Sustainable Water Management"
+type: software
 
 authors:
   - family-names: "Olaseinde"
     given-names: "Adeyinka"
+    affiliation: "The University of Alabama"
   - family-names: "Frame"
     given-names: "Jonathan M."
+    affiliation: "The University of Alabama"
 
-version: "v1.1.0"
-date-released: 2026-08-09
-doi: "10.5281/zenodo.21864441"
+version: "v1.2.0"
+date-released: 2026-11-21
 repository-code: "https://github.com/AdeyinkaNew12/ai-basin-hydrology"
