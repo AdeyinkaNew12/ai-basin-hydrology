@@ -1,35 +1,68 @@
-# Hydrographic and Hydrologic Analysis of AI Data-Center Siting Patterns in the Contiguous United States
 
-This repository contains the reproducible Python workflows supporting the analysis of hydrographic, hydrologic, and water-stress characteristics associated with artificial intelligence (AI) data-center siting across the contiguous United States (CONUS).
-The archived software release is available through Zenodo:
+# Water Resource Settings of AI Data Centers and Implications for Sustainable Water Management
+
+This repository contains the Python workflows supporting the manuscript *Water Resource Settings of AI Data Centers and Implications for Sustainable Water Management*.
+
+The archived software releases are available through Zenodo:
 
 [![DOI](https://zenodo.org/badge/1217127610.svg)](https://doi.org/10.5281/zenodo.21780447)
 
-The workflow integrates AI data-center locations with hydrographic datasets, hydrologic simulations, water-stress indicators, aquifer information, and industrial infrastructure datasets to evaluate relationships between digital infrastructure and freshwater systems.
+The study evaluates the water resource settings of artificial intelligence (AI) data centers relative to power plants and Toxics Release Inventory (TRI) facilities across the contiguous United States (CONUS).
+
+The workflows integrate infrastructure locations, hydrographic datasets, hydrologic simulations, water stress indicators, public supply source information, and historical freshwater withdrawal estimates to characterize relationships between infrastructure development and water resources.
 
 The analyses include:
 
-- surface-water proximity analysis (rivers, lakes, coastlines, and nearest surface-water features);
-- watershed hydrologic characterization using NOAA National Water Model metrics;
-- water-supply pathway classification;
-- basin-level water-stress analysis; and
-- comparisons among AI data centers, thermoelectric power plants, and Toxic Release Inventory (TRI) facilities.
+- Regional distribution of infrastructure across HUC2 hydrologic regions.
+- Water feature proximity analysis using basin-matched random controls.
+- Water proximity odds ratios and watershed cluster bootstrap confidence intervals.
+- Watershed hydrologic characterization using NOAA National Water Model simulations.
+- Basin-level water stress analysis.
+- County public supply source composition.
+- Regional comparisons of infrastructure water resource characteristics.
+- Historical freshwater withdrawal composition in watersheds containing high concentrations of AI data centers.
+
+---
+
+## Infrastructure Datasets
+
+| Infrastructure category | Number of locations |
+|---|---:|
+| AI data centers | 1,383 |
+| Power plants | 15,525 |
+| TRI facilities | 21,024 |
+| Total | 37,932 |
 
 ---
 
 ## Repository Structure
 
-```
-src/
-├── common_paths.py
-├── run_all.py
-├── run_water_distance_ecdf_allfeatures.py
-├── run_ecdf_sector_basin_matched.py
-├── run_groundwater_dc_analysis.py
-├── run_huc2_facility_share_map.py
-├── run_nwm_hydroregime_recomputed_journal.py
-├── run_nwm_ecdf_matched_random.py
-└── run_water_stress_siting.py
+```text
+ai-basin-hydrology/
+├── README.md
+├── CITATION.cff
+├── requirements.txt
+├── data/
+│   ├── README.md
+│   ├── DC_CONUS.csv
+│   └── processed/
+│       ├── water_proximity_ord5/
+│       └── figure6_huc8_water_withdrawals/
+├── docs/
+│   └── run_instructions.md
+└── src/
+    ├── common_paths.py
+    ├── run_all.py
+    └── analyses/
+        ├── figure1_huc2_facility_distribution.py
+        ├── figure2_water_distance_ecdf.py
+        ├── figure3_water_proximity_analysis.py
+        ├── figure3_water_proximity_plot.py
+        ├── figure4_hydrologic_regimes.py
+        ├── figure5_water_stress_analysis.py
+        ├── figure6_public_supply_source_composition.py
+        ├── figure7_huc8_water_withdrawals.py
+        └── huc2_regional_comparisons.py
 ```
 
 ---
@@ -57,83 +90,168 @@ pip install -r requirements.txt
 
 Input and output paths are configured in:
 
-```
+```text
 src/common_paths.py
 ```
 
-Original external datasets are not included because of data licensing restrictions and file-size limitations. Users should obtain the required datasets from their respective providers.
+Additional path settings are contained within the individual analysis scripts and must be configured for the user's computing environment.
 
-Required datasets include:
+The repository includes selected processed datasets supporting the water proximity and freshwater withdrawal analyses.
 
-- HydroBASINS, HydroRIVERS, and HydroLAKES
-- WRI Aqueduct 4.0 water-stress indicators
-- NOAA National Water Model retrospective streamflow simulations
-- National aquifer datasets
-- EPA Toxic Release Inventory (TRI)
-- EIA thermoelectric power plant data
+Additional external datasets and intermediate files are required for complete workflow execution.
+
+The principal data sources include:
+
+- AI data center location inventories.
+- U.S. Energy Information Administration (EIA) power plant inventories.
+- U.S. Environmental Protection Agency (EPA) Toxics Release Inventory (TRI).
+- HydroBASINS watershed boundaries.
+- HydroRIVERS river networks.
+- HydroLAKES lake and reservoir boundaries.
+- Natural Earth coastline data.
+- World Resources Institute (WRI) Aqueduct 4.0 annual baseline water stress indicators.
+- NOAA National Water Model Version 3.0 retrospective streamflow simulations.
+- USGS Watershed Boundary Dataset.
+- USGS 2015 county-level freshwater withdrawal estimates.
+- U.S. Census Bureau 2019 TIGER/Line county boundaries.
+
+Additional processed public supply source assignments, watershed mapping files, and intermediate hydrologic datasets are required by specific workflows.
+
+See [Data Documentation](data/README.md) for additional information.
 
 ---
 
 ## Running the Workflow
 
-Run all production analyses:
+After configuring the required datasets and file paths, run all production analyses from the repository root:
 
 ```bash
 python src/run_all.py
 ```
 
-Individual analyses can also be executed using scripts in the `src/` directory.
+Individual analyses can also be executed using the corresponding scripts in the `src/analyses/` directory.
+
+For available workflow options:
+
+```bash
+python src/run_all.py --help
+```
+
+See [Run Instructions](docs/run_instructions.md) for additional information.
 
 ---
 
 ## Analysis Workflows
 
-### Surface-Water Proximity Analysis
+### Regional Infrastructure Distribution
 
 Script:
 
+```text
+figure1_huc2_facility_distribution.py
 ```
-run_water_distance_ecdf_allfeatures.py
-```
 
-Generates ECDF comparisons of infrastructure proximity to rivers, lakes, coastlines, and nearest surface-water features using basin-matched random baselines.
+ characterizes the spatial distribution of AI data centers, power plants, and TRI facilities across HUC2 hydrologic regions.
 
----
-
-### Water-Supply Pathway Classification
+### Water Feature Proximity Analysis
 
 Script:
 
+```text
+figure2_water_distance_ecdf.py
 ```
-run_groundwater_dc_analysis.py
-```
 
-Classifies AI data-center locations according to potential surface-water, groundwater, and mixed water-supply pathways.
+Generates empirical cumulative distribution function (ECDF) comparisons of infrastructure distances to major rivers, lakes, coastlines, and the nearest analyzed water features relative to basin-matched random controls.
 
----
-
-### Hydrologic Regime Analysis
+### Water Proximity Odds Ratio Analysis
 
 Scripts:
 
+```text
+figure3_water_proximity_analysis.py
+figure3_water_proximity_plot.py
 ```
-run_nwm_hydroregime_recomputed_journal.py
-run_nwm_ecdf_matched_random.py
-```
 
-Calculates watershed-scale hydrologic characteristics from NOAA National Water Model streamflow metrics.
+Calculates marginal odds ratios for infrastructure proximity to water features at distance thresholds of 1, 3, 5, and 10 km.
 
----
+Estimates 95% confidence intervals using 2,000 HydroBASINS Level 8 watershed cluster bootstrap replicates and generates the corresponding publication figure.
 
-### Water-Stress Analysis
+### Hydrologic Regime Analysis
 
 Script:
 
-```
-run_water_stress_siting.py
+```text
+figure4_hydrologic_regimes.py
 ```
 
-Evaluates infrastructure distributions across basin-level water-stress categories.
+Characterizes watershed-scale streamflow behavior using NOAA National Water Model Version 3.0 retrospective simulations for the period 2003–2020.
+
+Hydrologic signatures include:
+
+- Coefficient of variation of daily discharge (CVQ).
+- Seasonal concentration of streamflow.
+- Richards–Baker Flashiness Index (RBI).
+
+The analysis compares hydrologic characteristics of watersheds associated with infrastructure facilities against reference conditions.
+
+### Water Stress Analysis
+
+Script:
+
+```text
+figure5_water_stress_analysis.py
+```
+
+Evaluates infrastructure distributions across basin-level water stress categories derived from WRI Aqueduct 4.0 annual baseline water stress indicators.
+
+### Public Supply Source Composition
+
+Script:
+
+```text
+figure6_public_supply_source_composition.py
+```
+
+Classifies infrastructure locations according to county-level public supply source composition:
+
+- Surface water dominated.
+- Groundwater dominated.
+- Unclassified.
+
+The analysis compares the distribution of these categories among AI data centers, power plants, and TRI facilities.
+
+County public supply source composition provides regional water supply context rather than direct evidence of facility-specific water sourcing.
+
+### Historical Freshwater Withdrawal Composition
+
+Script:
+
+```text
+figure7_huc8_water_withdrawals.py
+```
+
+Characterizes historical freshwater withdrawal composition in the 15 HUC8 watersheds containing the highest concentrations of AI data centers.
+
+The analysis integrates USGS 2015 county-level freshwater withdrawal estimates with watershed boundaries using spatial area weighting.
+
+The four selected water use sectors are:
+
+- Public supply.
+- Domestic self-supply.
+- Industrial self-supply.
+- Irrigation.
+
+Historical withdrawal estimates provide context for existing water use and do not represent water withdrawals attributable to AI data centers.
+
+### Regional Infrastructure Comparisons
+
+Script:
+
+```text
+huc2_regional_comparisons.py
+```
+
+Evaluates regional differences among AI data centers, power plants, and TRI facilities across HUC2 hydrologic regions using river proximity, hydrologic signatures, water stress, and public supply source composition.
 
 ---
 
@@ -141,29 +259,65 @@ Evaluates infrastructure distributions across basin-level water-stress categorie
 
 | Figure | Description | Script |
 |---|---|---|
-| Figure 1 | Basin-level infrastructure distribution across water-stress categories | `run_huc2_facility_share_map.py` |
-| Figure 2 | ECDF comparisons of water-feature distances | `run_water_distance_ecdf_allfeatures.py` |
-| Figure 3 | Hydrologic regime comparison | `run_nwm_hydroregime_recomputed_journal.py` |
-| Figure 4 | Water-stress distribution comparison | `run_water_stress_siting.py` |
-| Figure 5 | Water-supply pathway classification | `run_groundwater_dc_analysis.py` |
+| Figure 1 | Regional infrastructure distribution across HUC2 hydrologic regions | `figure1_huc2_facility_distribution.py` |
+| Figure 2 | ECDF comparisons of water feature distances | `figure2_water_distance_ecdf.py` |
+| Figure 3 | Water proximity odds ratios and watershed cluster bootstrap confidence intervals | `figure3_water_proximity_analysis.py`, `figure3_water_proximity_plot.py` |
+| Figure 4 | Watershed hydrologic regime comparisons | `figure4_hydrologic_regimes.py` |
+| Figure 5 | Basin-level water stress distributions | `figure5_water_stress_analysis.py` |
+| Figure 6 | County public supply source composition | `figure6_public_supply_source_composition.py` |
+| Figure 7 | Historical freshwater withdrawal composition in HUC8 watersheds | `figure7_huc8_water_withdrawals.py` |
+
+All production scripts are located in `src/analyses/`.
 
 ---
 
 ## Output Structure
 
+The production workflows generate statistical tables, processed datasets, and publication figures in analysis-specific output directories.
+
+```text
+final_results/
+├── huc2_facility_distribution/
+├── water_distance_ecdf/
+├── infrastructure_water_threshold_analysis/
+│   └── cluster_bootstrap/
+├── hydrologic_regimes/
+├── water_stress_analysis/
+├── public_supply_source_composition/
+├── figure6_huc8_water_withdrawals/
+└── huc2_reviewer_final/
 ```
-results/
-├── integrated_dc_water_pathways/
-├── water_distance_ecdf_allfeatures/
-├── huc2_facility_share_map/
-├── nwm_hydroregime/
-├── nwm_ecdf_matched_random/
-└── water_stress_siting/
-```
+
+The original output directory names are retained for compatibility with existing workflows.
+
+Generated figures, local computational results, and cached files are not intended for distribution through the GitHub repository.
 
 ---
 
 ## Reproducibility
 
-All production workflows are implemented as Python scripts in the `src/` directory. This repository provides the computational framework required to reproduce the hydrographic, hydrologic, and water-stress analyses of AI infrastructure siting across CONUS.
+All production analyses are implemented as Python scripts in the `src/analyses/` directory.
+
+The repository provides the computational workflows and selected processed datasets supporting the assessment of water resource settings associated with AI data centers and established industrial infrastructure across CONUS.
+
+Reproducing the complete analyses requires the corresponding external datasets, intermediate files, software dependencies, and appropriate path configuration.
+
+Archived software releases are available through Zenodo.
+
+---
+
+## Citation
+
+Please refer to [CITATION.cff](CITATION.cff) for the software citation metadata.
+
+---
+
+## Authors
+
+- Adeyinka Olaseinde
+- Jonathan M. Frame
+
+Department of Geological Sciences  
+The University of Alabama
+
 
