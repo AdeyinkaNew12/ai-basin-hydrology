@@ -242,7 +242,7 @@ County-level public supply composition and watershed-level water stress provide 
 
 ## Software Release
 
-Version: **v1.5.0**
+Version: **v1.4.0**
 
 Archived software releases are available through Zenodo.
 
