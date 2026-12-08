@@ -1,13 +1,20 @@
 cff-version: 1.2.0
-title: "AI Data-Center Hydrographic and Hydrologic Analysis Workflow"
-
+message: "If you use this software, please cite it using the metadata below."
+title: "Hydrographic Characteristics of AI Data Centers Relative to Industrial Infrastructure in the Contiguous United States"
+type: software
+version: "1.4.0"
 authors:
   - family-names: "Olaseinde"
     given-names: "Adeyinka"
+    affiliation: "The University of Alabama"
   - family-names: "Frame"
     given-names: "Jonathan M."
-
-version: "v1.1.0"
-date-released: 2026-08-09
-doi: "10.5281/zenodo.21864441"
+    affiliation: "The University of Alabama"
 repository-code: "https://github.com/AdeyinkaNew12/ai-basin-hydrology"
+keywords:
+  - Data centers
+  - Hydrography
+  - Hydrologic regime
+  - Watersheds
+  - Water stress
+  - Infrastructure siting

@@ -29,8 +29,8 @@ OUT_DIR = Path(
 
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-OUT_PNG = OUT_DIR / "Figure_5_public_supply_source_composition.png"
-OUT_PDF = OUT_DIR / "Figure_5_public_supply_source_composition.pdf"
+OUT_PNG = OUT_DIR / "Figure_5_Public_Supply_Source_Composition.png"
+OUT_PDF = OUT_DIR / "Figure_5_Public_Supply_Source_Composition.pdf"
 
 
 # ------------------------------------------------------------

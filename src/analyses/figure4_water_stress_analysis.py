@@ -618,7 +618,7 @@ def run_mode(mode_name):
 
     out_tertiles = (
         OUT_DIR /
-        "Figure4_basin_scale_water_stress_tertiles.png"
+        "Figure_4_Water_Stress.png"
     )
 
     fig_t.savefig(

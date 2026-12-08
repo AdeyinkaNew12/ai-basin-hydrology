@@ -1,50 +1,136 @@
 # Run Instructions
 
-## Activate Environment
+## Installation
+
+Clone the repository:
 
 ```bash
-cd /mnt/disk3/aoolaseinde/projects/ai-basin-hydrology
+git clone https://github.com/AdeyinkaNew12/ai-basin-hydrology.git
+cd ai-basin-hydrology
+```
+
+Create and activate a Python virtual environment:
+
+```bash
+python3 -m venv venv
 source venv/bin/activate
-```
-
-## Run Complete Workflow
-
-```bash
-python3 src/run_all.py
-```
-
-This command executes all production analyses and writes outputs to the central results directory.
-
-## Output Location
-
-```text
-/mnt/disk3/aoolaseinde/projects/integrated_dc_water_pathways/results/
-```
-
-Each analysis creates its own subdirectory within the results folder.
-
-## Run Individual Analyses
-
-To run a single analysis:
-
-```bash
-python3 src/<script_name>.py
-```
-
-Example:
-
-```bash
-python3 src/run_nwm_hydroregime.py
+pip install -r requirements.txt
 ```
 
 ## Path Configuration
 
-Input and output locations are managed through:
+Input and output paths are configured in:
 
 ```text
 src/common_paths.py
 ```
 
-Users should configure data and output directories in `common_paths.py` before running analyses on a new system.
+Additional dataset paths are specified within individual analysis scripts.
 
+Users must configure these paths according to their computing environment before executing the workflows.
 
+See [Data Documentation](../data/README.md) for information about required datasets.
+
+## Run Primary Manuscript Workflows
+
+From the repository root:
+
+```bash
+python src/run_all.py
+```
+
+This command executes the five primary manuscript workflows in sequence:
+
+| Figure | Analysis |
+|---|---|
+| Figure 1 | HUC2 regional infrastructure distribution |
+| Figure 2 | Surface water distance ECDFs |
+| Figure 3 | Hydrologic-regime effect sizes |
+| Figure 4 | Basin-scale water stress |
+| Figure 5 | County public supply source composition |
+
+## Run Individual Analyses
+
+Figure 1:
+
+```bash
+python src/run_all.py --analysis huc2_facility_distribution
+```
+
+Figure 2:
+
+```bash
+python src/run_all.py --analysis water_distance_ecdf
+```
+
+Figure 3:
+
+```bash
+python src/run_all.py --analysis hydrologic_regimes
+```
+
+Figure 4:
+
+```bash
+python src/run_all.py --analysis water_stress_analysis
+```
+
+Figure 5:
+
+```bash
+python src/run_all.py --analysis public_supply_source_composition
+```
+
+## Run Supporting Analyses
+
+```bash
+python src/run_all.py --supporting
+```
+
+Supporting analyses include:
+
+- HUC2 regional infrastructure comparisons.
+- Historical HUC8 freshwater withdrawal composition.
+
+## Run All Analyses
+
+To execute both primary and supporting workflows:
+
+```bash
+python src/run_all.py --all
+```
+
+## Available Workflow Options
+
+```bash
+python src/run_all.py --help
+```
+
+## Output Structure
+
+The workflows generate publication figures, statistical tables, and processed datasets within analysis-specific output directories.
+
+The default production output structure includes:
+
+```text
+final_results/
+├── huc2_facility_distribution/
+├── water_distance_ecdf/
+├── hydrologic_regimes/
+├── water_stress_analysis/
+├── public_supply_source_composition/
+├── figure6_huc8_water_withdrawals/
+└── huc2_reviewer_final/
+```
+
+Existing supporting-analysis output directory names are retained for compatibility.
+
+## Reproducibility
+
+The repository provides Python workflows and selected processed datasets supporting the manuscript.
+
+Complete workflow execution requires the corresponding external datasets, intermediate files, software dependencies, and appropriate path configuration.
+
+The hydrologic-regime workflow can reuse cached feature-to-basin mappings and hydrologic metrics when available.
+
+Generated outputs and local cache files are not included in the software repository.

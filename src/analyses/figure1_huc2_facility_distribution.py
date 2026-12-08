@@ -57,7 +57,7 @@ TRI_FILE = os.path.join(DEFAULT_DATA_ROOT, "TRI_2024_Unique_Site_CONUS_STRICT.cs
 HYBAS_FILE = os.path.join(DEFAULT_DATA_ROOT, "hybas_na_lev08_v1c.shp")
 HUC_FILE     = os.path.join(PROJECT_DIR, "WBD_National_GPKG", "WBD_National_GPKG.gpkg")
 
-OUT_FIG = os.path.join(DEFAULT_OUTPUT_ROOT, 'figure1_facility_distribution_water_stress_huc.png')
+OUT_FIG = os.path.join(DEFAULT_OUTPUT_ROOT, 'Figure_1_HUC2_Facility_Distribution.png')
 
 N_LABELS = 10
 LABEL_MIN_PCT = 3.0
@@ -426,7 +426,9 @@ draw_panel(
 leg_ai.legend(
     handles=legend_handles(blue_map),
     title="Share of national facilities (%)",
-    loc="center",
+    loc="upper center",
+    bbox_to_anchor=(0.5, -0.025),
+    bbox_transform=ax_ai.transAxes,
     ncol=3,
     frameon=False,
     fontsize=9,
@@ -438,7 +440,9 @@ leg_ai.legend(
 leg_pwr.legend(
     handles=legend_handles(orng_map),
     title="Share of national facilities (%)",
-    loc="center",
+    loc="upper center",
+    bbox_to_anchor=(0.5, -0.025),
+    bbox_transform=ax_pwr.transAxes,
     ncol=3,
     frameon=False,
     fontsize=9,
@@ -450,7 +454,9 @@ leg_pwr.legend(
 leg_tri.legend(
     handles=legend_handles(grn_map),
     title="Share of national facilities (%)",
-    loc="center",
+    loc="upper center",
+    bbox_to_anchor=(0.5, -0.025),
+    bbox_transform=ax_tri.transAxes,
     ncol=3,
     frameon=False,
     fontsize=9,

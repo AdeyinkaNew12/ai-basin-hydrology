@@ -604,7 +604,7 @@ plt.rcParams.update({
 # The manuscript uses only the matched-baseline effect-size figure.
 # ============================================================
 
-FIG2 = os.path.join(OUTDIR, "FIG_2_NWM_HydroRegime_EffectSizes.png")
+FIG2 = os.path.join(OUTDIR, "Figure_3_Hydrologic_Regimes.png")
 
 fig2, ax = plt.subplots(figsize=(6.0, 3.4), dpi=450)
 fig2.subplots_adjust(left=0.24, right=0.98, bottom=0.16, top=0.88)

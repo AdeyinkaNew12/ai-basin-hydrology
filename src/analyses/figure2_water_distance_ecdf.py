@@ -38,10 +38,11 @@ OUTDIR = (
 os.makedirs(OUTDIR, exist_ok=True)
 
 
-PROX_DIR = (
-    "/mnt/disk3/aoolaseinde/projects/"
-    "integrated_dc_water_pathways/results/"
-    "water_proximity_threshold_ord5"
+PROX_DIR = str(
+    Path(__file__).resolve().parents[2]
+    / "data"
+    / "processed"
+    / "water_proximity_ord5"
 )
 
 
@@ -81,12 +82,12 @@ FILES = {
 
 OUT_PNG = os.path.join(
     OUTDIR,
-    "WaterDistance_ECDF_allfeatures.png",
+    "Figure_2_Water_Feature_Distances.png",
 )
 
 OUT_PDF = os.path.join(
     OUTDIR,
-    "WaterDistance_ECDF_allfeatures.pdf",
+    "Figure_2_Water_Feature_Distances.pdf",
 )
 
 OUT_SUMMARY = os.path.join(
@@ -680,19 +681,19 @@ def main():
     panels = [
         (
             "river",
-            "Major rivers (ORD_STRA ≥ 5)",
+            "a) Major rivers (ORD_STRA ≥ 5)",
         ),
         (
             "lake",
-            "Lakes (HydroLAKES)",
+            "b) Lakes (HydroLAKES)",
         ),
         (
             "coast",
-            "Coastline (Natural Earth)",
+            "c) Coastline (Natural Earth)",
         ),
         (
             "any",
-            "Any water (river/lake/coast)",
+            "d) Any water (river/lake/coast)",
         ),
     ]
 

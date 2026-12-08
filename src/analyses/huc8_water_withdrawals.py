@@ -250,13 +250,13 @@ ax.set_axisbelow(True)
 fig.tight_layout()
 
 fig.savefig(
-    OUT / "Figure6_HUC8_Water_Withdrawal_Composition.png",
+    OUT / "Figure_7_Freshwater_Withdrawal_Composition.png",
     dpi=600,
     bbox_inches="tight",
 )
 
 fig.savefig(
-    OUT / "Figure6_HUC8_Water_Withdrawal_Composition.pdf",
+    OUT / "Figure_7_Freshwater_Withdrawal_Composition.pdf",
     bbox_inches="tight",
 )
 
