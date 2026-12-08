@@ -2,9 +2,9 @@
 
 ## Overview
 
-This repository contains Python workflows and supporting datasets associated with the manuscript:
+The archived software and supporting datasets are available on Zenodo:
 
-**Hydrographic Characteristics of AI Data Centers Relative to Industrial Infrastructure in the Contiguous United States**
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21780447.svg)](https://doi.org/10.5281/zenodo.21780447)
 
 The study examines the hydrographic, hydrologic, and water resource characteristics associated with artificial intelligence (AI) data centers relative to power plants and industrial facilities across the contiguous United States (CONUS).
 
