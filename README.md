@@ -95,11 +95,11 @@ Infrastructure-associated watersheds are evaluated relative to matched reference
 
 ### Figure 4: Baseline Water Stress
 
-Evaluates infrastructure distributions across baseline water stress categories derived from WRI Aqueduct 4.0.
+Evaluates infrastructure distributions across four baseline water stress categories derived from WRI Aqueduct 4.0.
 
-The analysis uses a common CONUS reference distribution generated from 300,000 spatially sampled locations.
+The analysis uses a common CONUS reference distribution generated from 300,000 uniformly sampled locations within watersheds with valid water stress data.
 
-Statistical comparisons include chi-square tests, Cramer's V, and high-water-stress odds ratios.
+Statistical comparisons include chi-square tests, Cramer's V, high-water-stress odds ratios, watershed-clustered bootstrap confidence intervals, and watershed-scale sensitivity analyses.
 
 ### Figure 5: Public Supply Source Composition
 
