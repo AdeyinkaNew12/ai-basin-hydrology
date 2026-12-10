@@ -20,8 +20,7 @@ ANALYSES = {
     "hydrologic_regimes":
         "figure3_hydrologic_regimes.py",
 
-    "water_stress_analysis":
-        "figure4_water_stress_analysis.py",
+    "water_stress_analysis": "figure4_water_stress_analysis.py",
 
     "public_supply_source_composition":
         "figure5_public_supply_source_composition.py",
@@ -45,21 +44,30 @@ ALL_ANALYSES = {
 
 def run_analysis(name):
 
-    script = ANALYSIS_DIR / ALL_ANALYSES[name]
+    scripts = ALL_ANALYSES[name]
 
-    if not script.exists():
-        raise FileNotFoundError(
-            f"Missing analysis script: {script}"
-        )
+    if isinstance(scripts, str):
+        scripts = (scripts,)
 
     print("\n" + "=" * 70, flush=True)
     print(f"Running analysis: {name}", flush=True)
     print("=" * 70, flush=True)
 
-    subprocess.run(
-        [sys.executable, str(script)],
-        check=True
-    )
+    for filename in scripts:
+
+        script = ANALYSIS_DIR / filename
+
+        if not script.exists():
+            raise FileNotFoundError(
+                f"Missing analysis script: {script}"
+            )
+
+        print(f"Executing: {filename}", flush=True)
+
+        subprocess.run(
+            [sys.executable, str(script)],
+            check=True
+        )
 
 
 def main():

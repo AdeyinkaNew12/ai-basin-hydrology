@@ -70,7 +70,7 @@ RIVER_FILES = {
 STRESS_FILE = (
     ROOT
     / "final_results/water_stress_analysis"
-    / "analysis4_facilities_with_stress_ALL_BASINS.csv"
+    / "facilities_with_water_stress.csv"
 )
 
 SUPPLY_FILE = (
@@ -82,7 +82,7 @@ SUPPLY_FILE = (
 
 OUT = (
     ROOT
-    / "final_results/huc2_reviewer_final"
+    / "final_results/huc2_regional_comparisons"
 )
 
 OUT.mkdir(
@@ -1186,7 +1186,7 @@ hyd_tests[
 
 heading(
     "PART 3 — WATER STRESS "
-    "(CORRECTED LOWERCASE TERTILES)"
+    "(OFFICIAL AQUEDUCT CATEGORIES)"
 )
 
 stress = pd.read_csv(
@@ -1194,54 +1194,39 @@ stress = pd.read_csv(
     low_memory=False
 )
 
-assert (
-    "stress_tertile"
-    in stress.columns
+# Official Aqueduct baseline water stress categories
+assert "bws_cat" in stress.columns
+assert "sector" in stress.columns
+assert "pfaf_id_lev06" in stress.columns
+
+stress["bws_cat"] = pd.to_numeric(
+    stress["bws_cat"], errors="raise"
 )
 
-assert (
-    "sector"
-    in stress.columns
-)
+assert stress["bws_cat"].isin(
+    [-1, 0, 1, 2, 3, 4]
+).all()
 
-
-# ------------------------------------------------------------
-# CRITICAL FIX:
-# manuscript file stores low/medium/high in lowercase
-# ------------------------------------------------------------
-
-stress[
-    "stress_tertile"
-] = (
-    stress[
-        "stress_tertile"
-    ]
-    .astype(str)
-    .str.strip()
-    .str.lower()
-)
-
-
-valid_stress_labels = {
-    "low",
-    "medium",
-    "high"
+STRESS_CATEGORY_MAP = {
+    -1: "arid_low_use",
+     0: "low",
+     1: "low",
+     2: "medium",
+     3: "high",
+     4: "high",
 }
 
-observed_labels = set(
-    stress[
-        "stress_tertile"
-    ].dropna().unique()
+stress["stress_category"] = stress["bws_cat"].map(
+    STRESS_CATEGORY_MAP
 )
 
-assert (
-    observed_labels
-    <= valid_stress_labels
-), (
-    "Unexpected stress labels: "
-    f"{observed_labels}"
-)
+assert stress["stress_category"].notna().all()
 
+assert stress["sector"].value_counts().to_dict() == {
+    "AI": 1383,
+    "Power": 15525,
+    "TRI": 21023,
+}
 
 print(
     "\nRaw sector counts:"
@@ -1259,7 +1244,7 @@ print(
 
 print(
     stress[
-        "stress_tertile"
+        "stress_category"
     ].value_counts()
 )
 
@@ -1305,12 +1290,14 @@ for h in sorted(
 
         counts = (
             s[
-                "stress_tertile"
+                "stress_category"
             ]
             .value_counts()
         )
 
         n = len(s)
+
+        arid_n = int(counts.get("arid_low_use", 0))
 
         low_n = int(
             counts.get(
@@ -1349,6 +1336,12 @@ for h in sorted(
 
             "N":
                 n,
+
+            "Arid_low_use_N": arid_n,
+
+            "Arid_low_use_pct": (
+                100 * arid_n / n if n else np.nan
+            ),
 
             "Low_N":
                 low_n,
@@ -1408,6 +1401,7 @@ for h in sorted(
 
 
         categories = [
+            "arid_low_use",
             "low",
             "medium",
             "high",
@@ -1420,7 +1414,7 @@ for h in sorted(
                 int(
                     (
                         a[
-                            "stress_tertile"
+                            "stress_category"
                         ]
                         == c
                     ).sum()
@@ -1433,7 +1427,7 @@ for h in sorted(
                 int(
                     (
                         b[
-                            "stress_tertile"
+                            "stress_category"
                         ]
                         == c
                     ).sum()
@@ -1497,7 +1491,7 @@ for h in sorted(
         ai_high = int(
             (
                 a[
-                    "stress_tertile"
+                    "stress_category"
                 ]
                 == "high"
             ).sum()
@@ -1506,7 +1500,7 @@ for h in sorted(
         comp_high = int(
             (
                 b[
-                    "stress_tertile"
+                    "stress_category"
                 ]
                 == "high"
             ).sum()
@@ -1618,6 +1612,33 @@ stress_desc = pd.DataFrame(
     stress_desc_rows
 )
 
+# Verify regional water stress category totals.
+count_columns = [
+    "Arid_low_use_N",
+    "Low_N",
+    "Medium_N",
+    "High_N",
+]
+
+assert (
+    stress_desc[count_columns].sum(axis=1)
+    == stress_desc["N"]
+).all()
+
+pct_columns = [
+    "Arid_low_use_pct",
+    "Low_pct",
+    "Medium_pct",
+    "High_pct",
+]
+
+nonempty = stress_desc["N"] > 0
+
+assert np.allclose(
+    stress_desc.loc[nonempty, pct_columns].sum(axis=1),
+    100.0
+)
+
 stress_tests = pd.DataFrame(
     stress_test_rows
 )
@@ -1697,6 +1718,125 @@ stress_tests[
     < ALPHA
 )
 
+
+
+# ============================================================
+# REGIONAL WATERSHED-CLUSTERED BOOTSTRAP
+# ============================================================
+
+rng_stress = np.random.default_rng(10007)
+n_boot = 10000
+
+clustered_rows = []
+
+for h, region_data in stress.groupby("HUC2"):
+
+    for comparator in COMPARATORS:
+
+        d = region_data.loc[
+            region_data["sector"].isin(["AI", comparator])
+        ].copy()
+
+        d["high_indicator"] = (
+            d["stress_category"] == "high"
+        ).astype(int)
+
+        assert d["pfaf_id_lev06"].notna().all()
+
+        clusters = (
+            d.groupby(["pfaf_id_lev06", "sector"])
+            ["high_indicator"]
+            .agg(["size", "sum"])
+            .unstack("sector", fill_value=0)
+        )
+
+        required = [
+            ("size", "AI"),
+            ("size", comparator),
+            ("sum", "AI"),
+            ("sum", comparator),
+        ]
+
+        if not all(c in clusters.columns for c in required):
+            continue
+
+        values = clusters[required].to_numpy(dtype=float)
+
+        k = len(values)
+
+        if k < 2:
+            continue
+
+        totals = values.sum(axis=0)
+
+        if totals[0] == 0 or totals[1] == 0:
+            continue
+
+        ai_pct = 100 * totals[2] / totals[0]
+        comp_pct = 100 * totals[3] / totals[1]
+
+        differences = []
+
+        for _ in range(n_boot):
+
+            idx = rng_stress.integers(0, k, size=k)
+
+            t = values[idx].sum(axis=0)
+
+            if t[0] == 0 or t[1] == 0:
+                continue
+
+            differences.append(
+                100 * (t[2] / t[0] - t[3] / t[1])
+            )
+
+        valid = len(differences)
+
+        ai_clusters = int((values[:, 0] > 0).sum())
+        comp_clusters = int((values[:, 1] > 0).sum())
+
+        # Flag sparse regional comparisons.
+        adequate = (
+            ai_clusters >= 10
+            and comp_clusters >= 10
+            and valid >= 0.95 * n_boot
+        )
+
+        if adequate:
+            lo, hi = np.percentile(
+                differences, [2.5, 97.5]
+            )
+        else:
+            lo, hi = np.nan, np.nan
+
+        clustered_rows.append({
+            "HUC2": h,
+            "Region": HUC_NAMES.get(h, h),
+            "comparison": f"AI_vs_{comparator}",
+            "AI_N": int(totals[0]),
+            "Comparator_N": int(totals[1]),
+            "AI_high_pct": ai_pct,
+            "Comparator_high_pct": comp_pct,
+            "Difference_pp": ai_pct - comp_pct,
+            "CI_low": lo,
+            "CI_high": hi,
+            "Joint_Level6_clusters": k,
+            "AI_Level6_clusters": ai_clusters,
+            "Comparator_Level6_clusters": comp_clusters,
+            "Bootstrap_iterations": n_boot,
+            "Valid_bootstrap_iterations": valid,
+            "Adequate_cluster_support": adequate,
+        })
+
+clustered_stress = pd.DataFrame(clustered_rows)
+
+clustered_stress.to_csv(
+    OUT / "03_stress_HUC2_clustered_bootstrap.csv",
+    index=False
+)
+
+print("\nREGIONAL CLUSTERED WATER STRESS RESULTS")
+print(clustered_stress.to_string(index=False))
 
 # ============================================================
 # 4. PUBLIC SUPPLY — CORRECTED
@@ -2241,7 +2381,7 @@ supply_tests.to_csv(
 # ============================================================
 
 heading(
-    "BUILD DEFINITIVE HUC2 TABLE"
+    "BUILD HUC2 MASTER TABLE"
 )
 
 
@@ -2377,6 +2517,7 @@ for sector in SECTORS:
             [
                 "HUC2",
                 "N",
+                "Arid_low_use_pct",
                 "Low_pct",
                 "Medium_pct",
                 "High_pct",
@@ -2390,6 +2531,9 @@ for sector in SECTORS:
 
             "N":
                 f"stress_N_{sector}",
+
+            "Arid_low_use_pct":
+                f"stress_arid_low_use_pct_{sector}",
 
             "Low_pct":
                 f"stress_low_pct_{sector}",
@@ -2462,7 +2606,7 @@ master = master.sort_values(
 
 master.to_csv(
     OUT
-    / "05_DEFINITIVE_HUC2_ALL_PARAMETERS_CORRECTED.csv",
+    / "05_HUC2_ALL_PARAMETERS.csv",
     index=False
 )
 
@@ -2555,7 +2699,7 @@ for _, r in hyd_tests.iterrows():
     })
 
 
-# Stress — full three-category distribution
+# Stress — full four-category distribution
 
 for _, r in stress_tests.iterrows():
 
@@ -2565,7 +2709,7 @@ for _, r in stress_tests.iterrows():
             "Water stress",
 
         "metric":
-            "Low/Medium/High distribution",
+            "Four-category Aqueduct distribution",
 
         "HUC2":
             r["HUC2"],
@@ -2690,7 +2834,7 @@ all_tests = pd.DataFrame(
 
 all_tests.to_csv(
     OUT
-    / "06_ALL_HUC2_STATISTICAL_TESTS_CORRECTED.csv",
+    / "06_HUC2_STATISTICAL_TESTS.csv",
     index=False
 )
 
@@ -2704,109 +2848,75 @@ significant = all_tests[
 
 significant.to_csv(
     OUT
-    / "07_SIGNIFICANT_HUC2_RESULTS_FDR_CORRECTED.csv",
+    / "07_HUC2_SIGNIFICANT_RESULTS_FDR.csv",
     index=False
 )
 
 
 # ============================================================
-# REVIEWER SUMMARY
+# REGIONAL STATISTICAL SUMMARY
 # ============================================================
 
-heading(
-    "REVIEWER SUMMARY"
-)
-
+heading("REGIONAL STATISTICAL SUMMARY")
 
 summary_rows = []
 
+summary_metrics = [
+    ("Major-river proximity", None),
+    ("Hydrologic regime", None),
+    ("Water stress", "Four-category Aqueduct distribution"),
+    ("Water stress", "High vs not-high"),
+    ("Public-supply pathways", None),
+]
 
-for parameter in [
-
-    "Major-river proximity",
-
-    "Hydrologic regime",
-
-    "Water stress",
-
-    "Public-supply pathways",
-]:
+for parameter, metric in summary_metrics:
 
     for comparator in COMPARATORS:
 
-        comp = (
-            f"AI_vs_{comparator}"
+        comp = f"AI_vs_{comparator}"
+
+        d = all_tests.loc[
+            (all_tests["parameter"] == parameter)
+            & (all_tests["comparison"] == comp)
+        ].copy()
+
+        if metric is not None:
+            d = d.loc[d["metric"] == metric]
+
+        d = d.loc[d["q_FDR"].notna()]
+
+        sig = d.loc[d["significant_FDR"] == True]
+
+        label = (
+            parameter if metric is None
+            else f"{parameter}: {metric}"
         )
 
-        d = all_tests[
-            (
-                all_tests[
-                    "parameter"
-                ]
-                == parameter
-            )
-            &
-            (
-                all_tests[
-                    "comparison"
-                ]
-                == comp
-            )
-        ]
-
-
-        sig = d[
-            d[
-                "significant_FDR"
-            ] == True
-        ]
-
-
         summary_rows.append({
-
-            "parameter":
-                parameter,
-
-            "comparison":
-                comp,
-
-            "number_tests":
-                len(d),
-
-            "number_significant_FDR":
-                len(sig),
-
-            "significant_HUC2":
-                "; ".join(
-                    sorted(
-                        sig[
-                            "HUC2"
-                        ]
-                        .astype(str)
-                        .unique()
-                    )
-                ),
+            "parameter": label,
+            "comparison": comp,
+            "number_tests": len(d),
+            "number_significant_FDR": len(sig),
+            "significant_HUC2": "; ".join(
+                sorted(
+                    sig["HUC2"].astype(str).unique()
+                )
+            ),
         })
 
-
-summary = pd.DataFrame(
-    summary_rows
-)
-
+summary = pd.DataFrame(summary_rows)
 
 summary.to_csv(
-    OUT
-    / "08_REVIEWER_READY_HUC2_SUMMARY_CORRECTED.csv",
+    OUT / "08_HUC2_STATISTICAL_SUMMARY.csv",
     index=False
 )
-
 
 # ============================================================
 # HARD QC
 # ============================================================
 
 heading(
-    "FINAL HARD QC"
+    "QUALITY CONTROL"
 )
 
 
@@ -2915,7 +3025,7 @@ assert (
         "TRI",
         0
     )
-    == 21024
+    == 21023
 )
 
 
@@ -3020,7 +3130,7 @@ else:
 
 
 heading(
-    "REVIEWER-READY SUMMARY"
+    "REGIONAL STATISTICAL SUMMARY"
 )
 
 
@@ -3038,22 +3148,22 @@ heading(
 
 print(
     OUT
-    / "05_DEFINITIVE_HUC2_ALL_PARAMETERS_CORRECTED.csv"
+    / "05_HUC2_ALL_PARAMETERS.csv"
 )
 
 print(
     OUT
-    / "06_ALL_HUC2_STATISTICAL_TESTS_CORRECTED.csv"
+    / "06_HUC2_STATISTICAL_TESTS.csv"
 )
 
 print(
     OUT
-    / "07_SIGNIFICANT_HUC2_RESULTS_FDR_CORRECTED.csv"
+    / "07_HUC2_SIGNIFICANT_RESULTS_FDR.csv"
 )
 
 print(
     OUT
-    / "08_REVIEWER_READY_HUC2_SUMMARY_CORRECTED.csv"
+    / "08_HUC2_STATISTICAL_SUMMARY.csv"
 )
 
 
@@ -3111,9 +3221,9 @@ def build_manuscript_huc2_summary(all_tests):
         ),
         (
             "Water stress",
-            "Low/medium/high distribution",
+            "Four-category Aqueduct distribution",
             "Water stress",
-            "Low/Medium/High distribution",
+            "Four-category Aqueduct distribution",
         ),
         (
             "Public supply pathways",
@@ -3159,7 +3269,7 @@ def build_manuscript_huc2_summary(all_tests):
 manuscript_summary = build_manuscript_huc2_summary(all_tests)
 
 MANUSCRIPT_SUMMARY_FILE = (
-    Path("final_results/huc2_reviewer_final") / "10_MANUSCRIPT_HUC2_REGIONAL_SUMMARY.csv"
+    Path("final_results/huc2_regional_comparisons") / "10_MANUSCRIPT_HUC2_REGIONAL_SUMMARY.csv"
 )
 
 manuscript_summary.to_csv(
