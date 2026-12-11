@@ -1,3 +1,4 @@
+
 # Run Instructions
 
 ## Installation
@@ -14,8 +15,38 @@ Create and activate a Python virtual environment:
 ```bash
 python3 -m venv venv
 source venv/bin/activate
+```
+
+Install the required Python dependencies:
+
+```bash
 pip install -r requirements.txt
 ```
+
+These installation steps are required only during the initial setup or when recreating the Python environment.
+
+## Activate an Existing Environment
+
+For subsequent sessions, navigate to the directory containing the cloned repository and activate the existing Python virtual environment.
+
+```bash
+cd ai-basin-hydrology
+source venv/bin/activate
+```
+
+The repository path should be adjusted according to its location on the user's computing system.
+
+Verify that the correct Python environment is active:
+
+```bash
+which python
+```
+
+The returned path should point to the Python executable within the repository's `venv/bin/` directory.
+
+There is no need to clone the repository, recreate the virtual environment, or reinstall dependencies for each session unless the environment or software requirements have changed.
+
+All subsequent commands should be executed from the repository root with the virtual environment activated.
 
 ## Path Configuration
 
