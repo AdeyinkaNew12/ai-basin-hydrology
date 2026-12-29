@@ -226,58 +226,6 @@ print(
     .to_string(index=False)
 )
 
-print("\nGenerating Figure 6...")
 
-plot = top.iloc[::-1].copy()
-labels = [
-    f"{name} ({count})"
-    for name, count in zip(plot["name"], plot["ai_count"])
-]
-
-fig, ax = plt.subplots(figsize=(10, 7.5))
-left = np.zeros(len(plot))
-
-for label in SECTORS:
-    values = plot[label + "_pct"].to_numpy()
-
-    ax.barh(
-        labels,
-        values,
-        left=left,
-        label=label,
-        color=COLORS[label],
-        height=0.72,
-    )
-
-    left += values
-
-ax.set_xlim(0, 100)
-ax.set_xlabel("Share of selected freshwater withdrawals, 2015 (%)")
-ax.set_ylabel("HUC8 watershed (AI site count)")
-ax.legend(
-    loc="upper center",
-    bbox_to_anchor=(0.5, 1.10),
-    ncol=4,
-    frameon=False,
-)
-ax.spines[["top", "right"]].set_visible(False)
-ax.grid(axis="x", alpha=0.2)
-ax.set_axisbelow(True)
-
-fig.tight_layout()
-
-fig.savefig(
-    OUT / "Figure_7_Freshwater_Withdrawal_Composition.png",
-    dpi=600,
-    bbox_inches="tight",
-)
-
-fig.savefig(
-    OUT / "Figure_7_Freshwater_Withdrawal_Composition.pdf",
-    bbox_inches="tight",
-)
-
-plt.close(fig)
-
-print("\nFIGURE 6 COMPLETE")
+print("\nHUC8 WATER WITHDRAWAL ANALYSIS COMPLETE")
 print("Results saved to:", OUT)

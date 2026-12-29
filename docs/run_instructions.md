@@ -139,7 +139,7 @@ the local configuration defaults.
 
 The complete workflow was verified using existing
 external data, validated anthropogenic inputs, and
-cached hydrologic metrics. All seven generated figures
+cached hydrologic metrics. All six primary manuscript figures
 were pixel-identical across consecutive validation runs.
 The reported multivariable statistical results were
 reproduced within numerical precision.
