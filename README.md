@@ -215,3 +215,5 @@ Run all primary and supporting analyses:
 
 The machine-specific configuration is excluded from
 version control. See the run instructions for details.
+
+All six manuscript figures are generated in PNG format. Statistical tables and analytical CSV outputs are retained.

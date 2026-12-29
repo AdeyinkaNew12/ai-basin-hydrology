@@ -369,7 +369,7 @@ fig.text(
 
 assert plotted == 20
 
-for extension in ["png", "pdf"]:
+for extension in ["png"]:
 
     filename = ROOT / (
         "figure4_hydrographic_associations."

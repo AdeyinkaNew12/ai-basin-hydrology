@@ -148,3 +148,5 @@ External datasets and prepared public supply inputs
 must be obtained separately. Generated results,
 computational caches, and machine-specific settings
 are not distributed through this repository.
+
+All six manuscript figures are generated in PNG format. Statistical tables and analytical CSV outputs are retained.

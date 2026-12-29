@@ -100,10 +100,6 @@ OUT_PNG = os.path.join(
     "figure3_ecdf_water_feature_distances.png",
 )
 
-OUT_PDF = os.path.join(
-    OUTDIR,
-    "figure3_ecdf_water_feature_distances.pdf",
-)
 
 OUT_SUMMARY = os.path.join(
     OUTDIR,
@@ -1016,13 +1012,6 @@ def main():
     )
 
 
-    fig.savefig(
-        OUT_PDF,
-        bbox_inches="tight",
-        bbox_extra_artists=(
-            legend,
-        ),
-    )
 
 
     plt.close(
@@ -1037,10 +1026,6 @@ def main():
         OUT_PNG,
     )
 
-    print(
-        "[SAVED]",
-        OUT_PDF,
-    )
 
 
 # ============================================================

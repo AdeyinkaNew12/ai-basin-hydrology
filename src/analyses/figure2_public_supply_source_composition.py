@@ -36,7 +36,6 @@ OUT_DIR = Path(os.environ.get(
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 OUT_PNG = OUT_DIR / "Figure_2_public_supply_source_composition.png"
-OUT_PDF = OUT_DIR / "Figure_2_public_supply_source_composition.pdf"
 
 
 # ------------------------------------------------------------
@@ -286,15 +285,9 @@ fig.savefig(
     pad_inches=0.03,
 )
 
-fig.savefig(
-    OUT_PDF,
-    bbox_inches="tight",
-    pad_inches=0.03,
-)
 
 plt.close(fig)
 
 print("\nSaved:", OUT_PNG)
-print("Saved:", OUT_PDF)
 print("Figure size = 6.0 x 3.0 inches")
 print("Fonts = 9 pt")

@@ -1339,7 +1339,6 @@ def analyze_water_stress(sector_colors):
 
     png_file = OUT_DIR / "Figure6_basin_scale_water_stress.png"
 
-    pdf_file = OUT_DIR / "Figure6_basin_scale_water_stress.pdf"
 
     fig.savefig(
         png_file,
@@ -1347,10 +1346,6 @@ def analyze_water_stress(sector_colors):
         facecolor="white"
     )
 
-    fig.savefig(
-        pdf_file,
-        facecolor="white"
-    )
 
     plt.close(fig)
 
@@ -1363,7 +1358,6 @@ def analyze_water_stress(sector_colors):
     print("Reference high stress:", reference_p * 100)
 
     print("\nSaved PNG:", png_file)
-    print("Saved PDF:", pdf_file)
 
     print("\nOUTPUT FILES")
 
