@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
-Generate Figure 5 and statistical comparisons of public-supply
+Generate Figure 2 and statistical comparisons of public-supply
 source composition for AI, Power, and TRI facilities.
 """
 
 from pathlib import Path
+import os
 
 import numpy as np
 import pandas as pd
@@ -16,21 +17,26 @@ from scipy.stats import chi2_contingency
 # Paths
 # ------------------------------------------------------------
 
-INPUT_FILE = Path(
-    "/mnt/disk3/aoolaseinde/projects/ai-basin-hydrology/"
-    "results/groundwater_dc/three_sector_pathways/"
-    "three_sector_pathway_assignments.csv"
-)
+INPUT_FILE = Path(os.environ.get(
+    "AI_BASIN_SUPPLY_FILE",
+    str(
+        Path(os.environ.get(
+            "AI_BASIN_DATA_ROOT",
+            str(Path(__file__).resolve().parents[2] / "data/external")
+        ))
+        / "derived/three_sector_pathway_assignments.csv"
+    )
+))
 
-OUT_DIR = Path(
-    "/mnt/disk3/aoolaseinde/projects/ai-basin-hydrology/"
-    "final_results/public_supply_source_composition"
-)
+OUT_DIR = Path(os.environ.get(
+    "AI_BASIN_OUTPUT_ROOT",
+    str(Path(__file__).resolve().parents[2] / "final_results")
+)) / "public_supply_source_composition"
 
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-OUT_PNG = OUT_DIR / "Figure_5_Public_Supply_Source_Composition.png"
-OUT_PDF = OUT_DIR / "Figure_5_Public_Supply_Source_Composition.pdf"
+OUT_PNG = OUT_DIR / "Figure_2_public_supply_source_composition.png"
+OUT_PDF = OUT_DIR / "Figure_2_public_supply_source_composition.pdf"
 
 
 # ------------------------------------------------------------

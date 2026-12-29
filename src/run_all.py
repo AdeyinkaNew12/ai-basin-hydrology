@@ -1,81 +1,112 @@
 #!/usr/bin/env python3
+"""Run the primary and supporting research workflows."""
 
 import argparse
+import os
 import subprocess
 import sys
+
 from pathlib import Path
 
 
-SRC_DIR = Path(__file__).parent
+SRC_DIR = Path(__file__).resolve().parent
+ROOT = SRC_DIR.parent
 ANALYSIS_DIR = SRC_DIR / "analyses"
-
 
 ANALYSES = {
     "huc2_facility_distribution":
         "figure1_huc2_facility_distribution.py",
 
+    "public_supply_source_composition":
+        "figure2_public_supply_source_composition.py",
+
     "water_distance_ecdf":
-        "figure2_water_distance_ecdf.py",
+        "figure3_water_distance_ecdf.py",
+
+    "hydrographic_modeling":
+        "hydrographic_modeling/run_hydrographic_workflow.py",
 
     "hydrologic_regimes":
-        "figure3_hydrologic_regimes.py",
+        "figure5_hydrologic_regimes.py",
 
-    "water_stress_analysis": "figure4_water_stress_analysis.py",
-
-    "public_supply_source_composition":
-        "figure5_public_supply_source_composition.py",
+    "water_stress_analysis":
+        "figure6_water_stress_analysis.py"
 }
-
 
 SUPPORTING_ANALYSES = {
-    "huc8_water_withdrawals":
-        "huc8_water_withdrawals.py",
-
     "huc2_regional_comparisons":
         "huc2_regional_comparisons.py",
-}
 
+    "huc8_water_withdrawals":
+        "huc8_water_withdrawals.py"
+}
 
 ALL_ANALYSES = {
     **ANALYSES,
-    **SUPPORTING_ANALYSES,
+    **SUPPORTING_ANALYSES
 }
 
 
-def run_analysis(name):
+def run_analysis(name, args):
 
-    scripts = ALL_ANALYSES[name]
+    script = ANALYSIS_DIR / ALL_ANALYSES[name]
 
-    if isinstance(scripts, str):
-        scripts = (scripts,)
+    if not script.is_file():
+        raise FileNotFoundError(script)
+
+    command = [
+        sys.executable,
+        "-u",
+        str(script)
+    ]
+
+    if name == "hydrographic_modeling":
+
+        command.extend([
+            "--data-root",
+            str(args.data_root),
+
+            "--output-dir",
+            str(args.output_root / "hydrographic_modeling")
+        ])
+
+        if args.hydrographic_input_dir:
+
+            command.extend([
+                "--input-dir",
+                str(args.hydrographic_input_dir.resolve())
+            ])
+
+        if args.hydrographic_anthropogenic_file:
+
+            command.extend([
+                "--anthropogenic-file",
+                str(args.hydrographic_anthropogenic_file.resolve())
+            ])
+
+    env = os.environ.copy()
+
+    env["AI_BASIN_DATA_ROOT"] = str(args.data_root)
+    env["AI_BASIN_OUTPUT_ROOT"] = str(args.output_root)
 
     print("\n" + "=" * 70, flush=True)
-    print(f"Running analysis: {name}", flush=True)
+    print("Running analysis:", name, flush=True)
     print("=" * 70, flush=True)
 
-    for filename in scripts:
-
-        script = ANALYSIS_DIR / filename
-
-        if not script.exists():
-            raise FileNotFoundError(
-                f"Missing analysis script: {script}"
-            )
-
-        print(f"Executing: {filename}", flush=True)
-
-        subprocess.run(
-            [sys.executable, str(script)],
-            check=True
-        )
+    subprocess.run(
+        command,
+        check=True,
+        cwd=ROOT,
+        env=env
+    )
 
 
 def main():
 
     parser = argparse.ArgumentParser(
         description=(
-            "Run reproducible hydrographic and "
-            "hydrologic analyses."
+            "Run hydrographic, hydrologic, "
+            "and water resource analyses."
         )
     )
 
@@ -83,38 +114,94 @@ def main():
 
     group.add_argument(
         "--analysis",
-        choices=ALL_ANALYSES.keys(),
-        help="Run a single analysis."
+        choices=ALL_ANALYSES
     )
 
     group.add_argument(
         "--supporting",
-        action="store_true",
-        help="Run supporting analyses only."
+        action="store_true"
     )
 
     group.add_argument(
         "--all",
-        action="store_true",
-        help="Run primary and supporting analyses."
+        action="store_true"
+    )
+
+    group.add_argument(
+        "--list",
+        action="store_true"
+    )
+
+    parser.add_argument(
+        "--data-root",
+        type=Path,
+        default=Path(
+            os.environ.get(
+                "AI_BASIN_DATA_ROOT",
+                ROOT / "data/external"
+            )
+        )
+    )
+
+    parser.add_argument(
+        "--output-root",
+        type=Path,
+        default=Path(
+            os.environ.get(
+                "AI_BASIN_OUTPUT_ROOT",
+                ROOT / "final_results"
+            )
+        )
+    )
+
+    inputs = parser.add_mutually_exclusive_group()
+
+    inputs.add_argument(
+        "--hydrographic-input-dir",
+        type=Path
+    )
+
+    inputs.add_argument(
+        "--hydrographic-anthropogenic-file",
+        type=Path
     )
 
     args = parser.parse_args()
 
+    args.data_root = args.data_root.resolve()
+    args.output_root = args.output_root.resolve()
+
+    if args.list:
+
+        print("PRIMARY MANUSCRIPT ANALYSES")
+
+        for number, (name, script) in enumerate(
+            ANALYSES.items(), start=1
+        ):
+            print(f"Figure {number}: {name}")
+            print(f"  {script}")
+
+        print("\nSUPPORTING ANALYSES")
+
+        for name in SUPPORTING_ANALYSES:
+            print(name)
+
+        return
+
     if args.analysis:
-        run_analysis(args.analysis)
+        selected = [args.analysis]
 
     elif args.supporting:
-        for name in SUPPORTING_ANALYSES:
-            run_analysis(name)
+        selected = SUPPORTING_ANALYSES
 
     elif args.all:
-        for name in ALL_ANALYSES:
-            run_analysis(name)
+        selected = ALL_ANALYSES
 
     else:
-        for name in ANALYSES:
-            run_analysis(name)
+        selected = ANALYSES
+
+    for name in selected:
+        run_analysis(name, args)
 
     print("\nAll selected analyses completed successfully.")
 

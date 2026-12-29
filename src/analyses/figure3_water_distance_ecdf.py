@@ -82,12 +82,12 @@ FILES = {
 
 OUT_PNG = os.path.join(
     OUTDIR,
-    "Figure_2_Water_Feature_Distances.png",
+    "figure3_ecdf_water_feature_distances.png",
 )
 
 OUT_PDF = os.path.join(
     OUTDIR,
-    "Figure_2_Water_Feature_Distances.pdf",
+    "figure3_ecdf_water_feature_distances.pdf",
 )
 
 OUT_SUMMARY = os.path.join(

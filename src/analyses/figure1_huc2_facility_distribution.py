@@ -57,7 +57,7 @@ TRI_FILE = os.path.join(DEFAULT_DATA_ROOT, "TRI_2024_Unique_Site_CONUS_STRICT.cs
 HYBAS_FILE = os.path.join(DEFAULT_DATA_ROOT, "hybas_na_lev08_v1c.shp")
 HUC_FILE     = os.path.join(PROJECT_DIR, "WBD_National_GPKG", "WBD_National_GPKG.gpkg")
 
-OUT_FIG = os.path.join(DEFAULT_OUTPUT_ROOT, 'Figure_1_HUC2_Facility_Distribution.png')
+OUT_FIG = os.path.join(DEFAULT_OUTPUT_ROOT, 'figure1_facility_distribution_water_stress_huc.png')
 
 N_LABELS = 10
 LABEL_MIN_PCT = 3.0

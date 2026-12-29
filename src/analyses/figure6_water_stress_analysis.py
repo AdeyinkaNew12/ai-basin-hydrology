@@ -1328,9 +1328,9 @@ def analyze_water_stress(sector_colors):
         fontsize=11
     )
 
-    png_file = OUT_DIR / "Figure_4_Water_Stress_Final.png"
+    png_file = OUT_DIR / "Figure6_basin_scale_water_stress.png"
 
-    pdf_file = OUT_DIR / "Figure_4_Water_Stress_Final.pdf"
+    pdf_file = OUT_DIR / "Figure6_basin_scale_water_stress.pdf"
 
     fig.savefig(
         png_file,

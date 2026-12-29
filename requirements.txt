@@ -18,3 +18,7 @@ dask[complete]
 fsspec
 s3fs
 
+exactextract==0.3.0
+rasterio
+pyproj
+Pillow

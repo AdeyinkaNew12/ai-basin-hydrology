@@ -94,3 +94,22 @@ External datasets should be obtained from their respective providers, subject to
 Complete reproduction requires the necessary external datasets, processed intermediate files, software dependencies, and appropriate path configuration.
 
 County-level public supply information and historical freshwater withdrawal estimates provide regional water resource context rather than direct measurements of facility-specific water use.
+
+## Multivariable Hydrographic Modeling
+
+| Dataset | Purpose |
+|---|---|
+| WorldPop 2020 population-count raster | Population density within 1 km buffers |
+| Annual NLCD 2020, Collection 1.1 | Developed land percentage |
+| HydroBASINS Levels 6 and 8 | Conditioning strata and watershed clustering |
+| Census 2024 cartographic state boundaries | CONUS boundary and location eligibility |
+
+The workflow also uses the existing processed surface water distance datasets under `data/processed/water_proximity_ord5/`.
+
+External raster and vector datasets should be stored outside version control.
+
+The public supply source composition analysis requires the prepared county-level assignment file described in the workflow execution instructions.
+
+The directory `data/processed/figure6_huc8_water_withdrawals/` retains historical supporting HUC8 withdrawal data. Its directory name reflects the earlier manuscript figure numbering.
+
+See [workflow execution instructions](../docs/run_instructions.md).

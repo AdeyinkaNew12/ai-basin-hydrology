@@ -1,31 +1,56 @@
 #!/usr/bin/env python3
-"""
-Shared server paths for the Integrated Data Center Water Pathways repository.
-
-Update only these base folders if your server folder structure changes.
-Each analysis script creates its own output subfolder under DEFAULT_BASE_OUTPUT_ROOT.
-"""
+"""Shared input and output paths for the research workflows."""
 
 import os
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parent.parent
+
 DEFAULT_BASE_DATA_ROOT = os.environ.get(
     "AI_BASIN_DATA_ROOT",
-    "/mnt/disk3/aoolaseinde/data"
+    str(ROOT / "data/external")
 )
 
 DEFAULT_BASE_OUTPUT_ROOT = os.environ.get(
     "AI_BASIN_OUTPUT_ROOT",
-    "/mnt/disk3/aoolaseinde/projects/integrated_dc_water_pathways/results"
+    str(ROOT / "final_results")
 )
 
-# Analysis-specific default data folders.
-# Create these folders on the server and place the required files inside them.
 DATA_FOLDERS = {
-    "groundwater": os.path.join(DEFAULT_BASE_DATA_ROOT, "Groundwater"),
-    "water_project": os.path.join(DEFAULT_BASE_DATA_ROOT, "WaterProject"),
-    "aqueduct_stress": os.path.join(DEFAULT_BASE_DATA_ROOT, "AqueductStress"),
-    "nwm_hydroregime": os.path.join(DEFAULT_BASE_DATA_ROOT, "NWM_HydroRegime"),
-    "stalling_nearest_water": os.path.join(DEFAULT_BASE_DATA_ROOT, "StallingNearestWater"),
+    "groundwater": os.path.join(
+        DEFAULT_BASE_DATA_ROOT, "Groundwater"
+    ),
+
+    "water_project": os.path.join(
+        DEFAULT_BASE_DATA_ROOT, "WaterProject"
+    ),
+
+    "aqueduct_stress": os.path.join(
+        DEFAULT_BASE_DATA_ROOT, "AqueductStress"
+    ),
+
+    "nwm_hydroregime": os.path.join(
+        DEFAULT_BASE_DATA_ROOT, "NWM_HydroRegime"
+    ),
+
+    "stalling_nearest_water": os.path.join(
+        DEFAULT_BASE_DATA_ROOT, "StallingNearestWater"
+    ),
+
+    "worldpop": os.path.join(
+        DEFAULT_BASE_DATA_ROOT, "WorldPop"
+    ),
+
+    "nlcd": os.path.join(
+        DEFAULT_BASE_DATA_ROOT, "NLCD"
+    )
 }
 
+
 def output_folder(name: str) -> str:
-    return os.path.join(DEFAULT_BASE_OUTPUT_ROOT, name)
+
+    return os.path.join(
+        DEFAULT_BASE_OUTPUT_ROOT,
+        name
+    )

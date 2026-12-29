@@ -49,3 +49,13 @@ __pycache__/
 *.bak*
 __pycache__/
 *.pyc
+
+# Locally generated manuscript results and research files
+/final_results/
+/cache/
+/figures_to_download/
+/project2_thermal/
+/final_results_clean.tar.gz
+/latest_ERL_results.tar.gz
+
+/data/external/

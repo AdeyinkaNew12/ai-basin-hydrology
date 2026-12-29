@@ -1,167 +1,109 @@
+# Workflow Execution
 
-# Run Instructions
+## Environment
 
-## Installation
+    python3 -m venv venv
+    source venv/bin/activate
+    pip install -r requirements.txt
 
-Clone the repository:
+    export AI_BASIN_DATA_ROOT=/path/to/datasets
+    export AI_BASIN_OUTPUT_ROOT="$PWD/final_results"
 
-```bash
-git clone https://github.com/AdeyinkaNew12/ai-basin-hydrology.git
-cd ai-basin-hydrology
-```
+## Primary Analyses
 
-Create and activate a Python virtual environment:
+    python src/run_all.py --list
 
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-Install the required Python dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-These installation steps are required only during the initial setup or when recreating the Python environment.
-
-## Activate an Existing Environment
-
-For subsequent sessions, navigate to the directory containing the cloned repository and activate the existing Python virtual environment.
-
-```bash
-cd ai-basin-hydrology
-source venv/bin/activate
-```
-
-The repository path should be adjusted according to its location on the user's computing system.
-
-Verify that the correct Python environment is active:
-
-```bash
-which python
-```
-
-The returned path should point to the Python executable within the repository's `venv/bin/` directory.
-
-There is no need to clone the repository, recreate the virtual environment, or reinstall dependencies for each session unless the environment or software requirements have changed.
-
-All subsequent commands should be executed from the repository root with the virtual environment activated.
-
-## Path Configuration
-
-Input and output paths are configured in:
-
-```text
-src/common_paths.py
-```
-
-Additional dataset paths are specified within individual analysis scripts.
-
-Users must configure these paths according to their computing environment before executing the workflows.
-
-See [Data Documentation](../data/README.md) for information about required datasets.
-
-## Run Primary Manuscript Workflows
-
-From the repository root:
-
-```bash
-python src/run_all.py
-```
-
-This command executes the five primary manuscript workflows in sequence:
-
-| Figure | Analysis |
+| Figure | Workflow argument |
 |---|---|
-| Figure 1 | HUC2 regional infrastructure distribution |
-| Figure 2 | Surface water distance ECDFs |
-| Figure 3 | Hydrologic-regime effect sizes |
-| Figure 4 | Basin-scale water stress |
-| Figure 5 | County public supply source composition |
+| 1 | `huc2_facility_distribution` |
+| 2 | `public_supply_source_composition` |
+| 3 | `water_distance_ecdf` |
+| 4 | `hydrographic_modeling` |
+| 5 | `hydrologic_regimes` |
+| 6 | `water_stress_analysis` |
 
-## Run Individual Analyses
+Run a selected workflow using:
 
-Figure 1:
+    python src/run_all.py --analysis ANALYSIS_NAME
 
-```bash
-python src/run_all.py --analysis huc2_facility_distribution
-```
+Existing workflows may require modification of analysis-specific input, output, or cache paths before execution.
 
-Figure 2:
+## Public Supply Source Composition
 
-```bash
-python src/run_all.py --analysis water_distance_ecdf
-```
+The analysis requires a prepared CSV containing infrastructure sector information and county-level public supply source fractions, including `PS_gw_fraction` and `PS_sw_fraction`.
 
-Figure 3:
+Configure the input:
 
-```bash
-python src/run_all.py --analysis hydrologic_regimes
-```
+    export AI_BASIN_SUPPLY_FILE=/path/to/three_sector_pathway_assignments.csv
+    python src/run_all.py --analysis public_supply_source_composition
 
-Figure 4:
+The input is constructed by assigning facility coordinates to county polygons, joining USGS 2015 water-use records using county FIPS identifiers, and calculating the groundwater and surface water fractions of freshwater public supply withdrawals.
 
-```bash
-python src/run_all.py --analysis water_stress_analysis
-```
+The original county assignment preprocessing script is not included in this repository. The prepared assignment file is therefore required for direct execution of Figure 2.
 
-Figure 5:
+## Multivariable Hydrographic Modeling
 
-```bash
-python src/run_all.py --analysis public_supply_source_composition
-```
+The workflow comprises:
 
-## Run Supporting Analyses
+1. Recovery of basin-matched random coordinates.
+2. Extraction of population density and developed land percentage.
+3. Construction of matched and cross-sector analytical samples.
+4. Conditional logistic regression with HydroBASINS Level 6 clustered inference.
+5. Generation of model comparison results and hydrographic association estimates.
 
-```bash
-python src/run_all.py --supporting
-```
+### Required External Datasets
 
-Supporting analyses include:
+    datasets/
+    ├── Groundwater/
+    │   ├── hybas_na_lev08_v1c.shp
+    │   ├── hybas_na_lev01-12_v1c/
+    │   │   └── hybas_na_lev06_v1c.shp
+    │   ├── HydroRIVERS_v10_na.shp
+    │   ├── HydroLAKES_polys_v10_shp/
+    │   │   └── HydroLAKES_polys_v10.shp
+    │   └── ne_10m_coastline.shp
+    ├── WorldPop/
+    │   └── usa_ppp_2020.tif
+    ├── NLCD/
+    │   └── Annual_NLCD_LndCov_2020_CU_C1V1.tif
+    └── WaterProject/
+        └── cb_2024_us_state_500k.shp
 
-- HUC2 regional infrastructure comparisons.
-- Historical HUC8 freshwater withdrawal composition.
+Include all associated shapefile components.
 
-## Run All Analyses
+### Execute the Workflow
 
-To execute both primary and supporting workflows:
+    python src/run_all.py --analysis hydrographic_modeling --data-root /path/to/datasets --output-root "$PWD/final_results"
 
-```bash
-python src/run_all.py --all
-```
+### Reuse Anthropogenic Variables
 
-## Available Workflow Options
+    python src/run_all.py --analysis hydrographic_modeling --data-root /path/to/datasets --hydrographic-anthropogenic-file /path/to/national_anthropogenic_variables_1000m.csv
 
-```bash
-python src/run_all.py --help
-```
+### Reuse Analytical Inputs
 
-## Output Structure
+    python src/run_all.py --analysis hydrographic_modeling --hydrographic-input-dir /path/to/analytical_inputs
 
-The workflows generate publication figures, statistical tables, and processed datasets within analysis-specific output directories.
+Model-ready inputs must contain the analytical datasets and supporting metadata generated by the input preparation script.
 
-The default production output structure includes:
+Timestamped result directories contain regression outputs, diagnostics, the model comparison table, and hydrographic association figures.
 
-```text
-final_results/
-├── huc2_facility_distribution/
-├── water_distance_ecdf/
-├── hydrologic_regimes/
-├── water_stress_analysis/
-├── public_supply_source_composition/
-├── figure6_huc8_water_withdrawals/
-└── huc2_reviewer_final/
-```
+## Hydrologic Regimes
 
-Existing supporting-analysis output directory names are retained for compatibility.
+This workflow uses NOAA National Water Model retrospective streamflow simulations.
 
-## Reproducibility
+Previously calculated watershed-to-reach mappings and hydrologic metrics may be reused. Configure the input and cache paths within the analysis script as necessary.
 
-The repository provides Python workflows and selected processed datasets supporting the manuscript.
+Reconstruction of hydrologic metrics from the original streamflow data requires network access, storage, and appropriate computational resources.
 
-Complete workflow execution requires the corresponding external datasets, intermediate files, software dependencies, and appropriate path configuration.
+## Supporting Analyses
 
-The hydrologic-regime workflow can reuse cached feature-to-basin mappings and hydrologic metrics when available.
+    python src/run_all.py --analysis huc2_regional_comparisons
+    python src/run_all.py --analysis huc8_water_withdrawals
 
-Generated outputs and local cache files are not included in the software repository.
+Regional comparisons require hydrographic, hydrologic, water stress, and public supply analytical inputs from the corresponding workflows.
+
+Historical HUC8 withdrawal composition is retained separately from the current Figure 6 water stress analysis.
+
+## Generated Outputs
+
+Retain generated figures, tables, intermediate results, and computational caches locally. They are not required in source code commits.
