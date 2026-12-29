@@ -166,7 +166,9 @@ def main():
         type=Path
     )
 
-    args = parser.parse_args()
+    from local_config import parse_configured_args
+
+    args = parse_configured_args(parser)
 
     args.data_root = args.data_root.resolve()
     args.output_root = args.output_root.resolve()

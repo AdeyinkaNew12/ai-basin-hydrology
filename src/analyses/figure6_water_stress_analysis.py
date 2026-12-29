@@ -14,6 +14,23 @@ and figure generation.
 
 from __future__ import annotations
 
+import sys as _workflow_sys
+from pathlib import Path as _WorkflowPath
+
+_workflow_sys.path.insert(
+    0, str(_WorkflowPath(__file__).resolve().parents[1])
+)
+
+from common_paths import (
+    DEFAULT_BASE_DATA_ROOT as _DATA_ROOT,
+    DEFAULT_BASE_OUTPUT_ROOT as _OUTPUT_ROOT,
+    DEFAULT_CACHE_ROOT as _CACHE_ROOT,
+    SUPPLY_ASSIGNMENTS_FILE as _SUPPLY_FILE,
+)
+
+_REPO_ROOT = _WorkflowPath(__file__).resolve().parents[2]
+
+
 import matplotlib
 matplotlib.use("Agg")
 
@@ -30,7 +47,7 @@ def prepare_water_stress_data():
     from common_paths import DATA_FOLDERS, output_folder
 
     DEFAULT_DATA_ROOT = DATA_FOLDERS["aqueduct_stress"]
-    DEFAULT_OUTPUT_ROOT = "/mnt/disk3/aoolaseinde/projects/ai-basin-hydrology/final_results/water_stress_analysis"
+    DEFAULT_OUTPUT_ROOT = str(_WorkflowPath(_OUTPUT_ROOT) / "water_stress_analysis")
     os.makedirs(DEFAULT_OUTPUT_ROOT, exist_ok=True)
 
     # Project-style variables retained for compatibility with notebook-derived code.
@@ -81,7 +98,7 @@ def prepare_water_stress_data():
     BASINS_SHP    = PROJECT_DIR / "hybas_na_lev08_v1c.shp"
     AQUEDUCT_CSV  = Path(DATA_FOLDERS["aqueduct_stress"]) / "Aqueduct40_baseline_annual_y2023m07d05.csv"
 
-    OUT_DIR = Path("/mnt/disk3/aoolaseinde/projects/ai-basin-hydrology/final_results/water_stress_analysis")
+    OUT_DIR = _WorkflowPath(_OUTPUT_ROOT) / "water_stress_analysis"
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     # -------------------------
@@ -286,10 +303,7 @@ def prepare_water_stress_data():
 
     # Load the validated CONUS state boundary.
 
-    CONUS_FILE = Path(
-        "/mnt/disk3/aoolaseinde/data/WaterProject/"
-        "cb_2024_us_state_500k.shp"
-    )
+    CONUS_FILE = _WorkflowPath(_DATA_ROOT) / "WaterProject/cb_2024_us_state_500k.shp"
 
     states = gpd.read_file(CONUS_FILE)
 
@@ -504,25 +518,20 @@ def analyze_water_stress(sector_colors):
     )
 
     OUT_DIR = (
-        ROOT / "final_results/water_stress_analysis"
+        _WorkflowPath(_OUTPUT_ROOT) / "water_stress_analysis"
     )
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     FAC_FILE = (
-        INPUT_DIR /
-        "analysis4_facilities_with_stress_ALL_BASINS.csv"
+        _WorkflowPath(_OUTPUT_ROOT) / "water_stress_analysis" / "analysis4_facilities_with_stress_ALL_BASINS.csv"
     )
 
     REF_FILE = (
-        INPUT_DIR /
-        "analysis4_random_with_stress_ALL_BASINS.csv"
+        _WorkflowPath(_OUTPUT_ROOT) / "water_stress_analysis" / "analysis4_random_with_stress_ALL_BASINS.csv"
     )
 
-    AQ_FILE = Path(
-        "/mnt/disk3/aoolaseinde/data/AqueductStress/"
-        "Aqueduct40_baseline_annual_y2023m07d05.csv"
-    )
+    AQ_FILE = _WorkflowPath(_DATA_ROOT) / "AqueductStress/Aqueduct40_baseline_annual_y2023m07d05.csv"
 
     SECTORS = ["AI", "Power", "TRI"]
 

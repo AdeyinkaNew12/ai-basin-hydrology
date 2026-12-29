@@ -195,3 +195,23 @@ Please refer to [CITATION.cff](CITATION.cff) for software citation metadata.
 - Jonathan M. Frame
 
 Department of Geological Sciences, The University of Alabama, Tuscaloosa, Alabama, United States.
+## Local workflow configuration
+
+Copy the example configuration:
+
+    cp config.example.json config.local.json
+
+Edit the local configuration to specify the locations
+of external datasets, output directories, optional
+computational caches, and prepared analytical inputs.
+
+Run the six primary manuscript analyses:
+
+    python src/run_all.py
+
+Run all primary and supporting analyses:
+
+    python src/run_all.py --all
+
+The machine-specific configuration is excluded from
+version control. See the run instructions for details.

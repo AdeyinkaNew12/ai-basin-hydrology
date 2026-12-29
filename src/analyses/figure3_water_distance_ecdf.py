@@ -4,6 +4,23 @@ Generate water-distance ECDFs and Table 2 statistics for AI, Power,
 and TRI facilities relative to basin-matched random locations.
 """
 
+import sys as _workflow_sys
+from pathlib import Path as _WorkflowPath
+
+_workflow_sys.path.insert(
+    0, str(_WorkflowPath(__file__).resolve().parents[1])
+)
+
+from common_paths import (
+    DEFAULT_BASE_DATA_ROOT as _DATA_ROOT,
+    DEFAULT_BASE_OUTPUT_ROOT as _OUTPUT_ROOT,
+    DEFAULT_CACHE_ROOT as _CACHE_ROOT,
+    SUPPLY_ASSIGNMENTS_FILE as _SUPPLY_FILE,
+)
+
+_REPO_ROOT = _WorkflowPath(__file__).resolve().parents[2]
+
+
 import os
 import sys
 from pathlib import Path
@@ -30,9 +47,7 @@ from common_paths import DATA_FOLDERS
 DATA_ROOT = DATA_FOLDERS["water_project"]
 
 OUTDIR = (
-    Path(__file__).resolve().parents[2]
-    / "final_results"
-    / "water_distance_ecdf"
+    _WorkflowPath(_OUTPUT_ROOT) / "water_distance_ecdf"
 )
 
 os.makedirs(OUTDIR, exist_ok=True)

@@ -12,13 +12,30 @@ Input files used:
 
 Server/GitHub version:
 - reads input files from DEFAULT_DATA_ROOT
-- default input folder: /mnt/disk3/aoolaseinde/data/WaterProject
+- default input folder: configured data root/WaterProject
 - writes outputs to DEFAULT_OUTPUT_ROOT
-- default output folder: /mnt/disk3/aoolaseinde/projects/final_results/huc2_facility_distribution
+- default output folder: configured output root/huc2_facility_distribution
 - can be run independently or through src/run_all.py
 """
 
 from __future__ import annotations
+
+import sys as _workflow_sys
+from pathlib import Path as _WorkflowPath
+
+_workflow_sys.path.insert(
+    0, str(_WorkflowPath(__file__).resolve().parents[1])
+)
+
+from common_paths import (
+    DEFAULT_BASE_DATA_ROOT as _DATA_ROOT,
+    DEFAULT_BASE_OUTPUT_ROOT as _OUTPUT_ROOT,
+    DEFAULT_CACHE_ROOT as _CACHE_ROOT,
+    SUPPLY_ASSIGNMENTS_FILE as _SUPPLY_FILE,
+)
+
+_REPO_ROOT = _WorkflowPath(__file__).resolve().parents[2]
+
 
 import os
 import sys
@@ -29,7 +46,7 @@ sys.path.append(str(Path(__file__).resolve().parents[1]))
 from common_paths import DATA_FOLDERS, output_folder
 
 DEFAULT_DATA_ROOT = DATA_FOLDERS["water_project"]
-DEFAULT_OUTPUT_ROOT = "/mnt/disk3/aoolaseinde/projects/ai-basin-hydrology/final_results/huc2_facility_distribution"
+DEFAULT_OUTPUT_ROOT = str(_WorkflowPath(_OUTPUT_ROOT) / "huc2_facility_distribution")
 os.makedirs(DEFAULT_OUTPUT_ROOT, exist_ok=True)
 
 # Project-style variables retained for compatibility with notebook-derived code.

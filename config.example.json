@@ -1,0 +1,7 @@
+{
+  "data_root": "data/external",
+  "output_root": "final_results",
+  "cache_root": "cache",
+  "supply_file": "data/external/derived/three_sector_pathway_assignments.csv",
+  "hydrographic_anthropogenic_file": null
+}

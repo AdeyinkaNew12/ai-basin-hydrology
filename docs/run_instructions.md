@@ -107,3 +107,44 @@ Historical HUC8 withdrawal composition is retained separately from the current F
 ## Generated Outputs
 
 Retain generated figures, tables, intermediate results, and computational caches locally. They are not required in source code commits.
+## Local workflow configuration
+
+Copy the generic configuration example:
+
+    cp config.example.json config.local.json
+
+Configure the following settings:
+
+- `data_root`: External dataset directory.
+- `output_root`: Generated results directory.
+- `cache_root`: Computational cache directory.
+- `supply_file`: Prepared public supply assignment CSV.
+- `hydrographic_anthropogenic_file`: Optional prepared
+  anthropogenic extraction CSV.
+
+Run the primary manuscript analyses:
+
+    python src/run_all.py
+
+Run all primary and supporting analyses:
+
+    python src/run_all.py --all
+
+Run an individual analysis:
+
+    python src/run_all.py --analysis hydrographic_modeling
+
+Explicit command-line data and output paths override
+the local configuration defaults.
+
+The complete workflow was verified using existing
+external data, validated anthropogenic inputs, and
+cached hydrologic metrics. All seven generated figures
+were pixel-identical across consecutive validation runs.
+The reported multivariable statistical results were
+reproduced within numerical precision.
+
+External datasets and prepared public supply inputs
+must be obtained separately. Generated results,
+computational caches, and machine-specific settings
+are not distributed through this repository.

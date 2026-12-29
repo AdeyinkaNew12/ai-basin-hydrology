@@ -1,3 +1,20 @@
+
+import sys as _workflow_sys
+from pathlib import Path as _WorkflowPath
+
+_workflow_sys.path.insert(
+    0, str(_WorkflowPath(__file__).resolve().parents[1])
+)
+
+from common_paths import (
+    DEFAULT_BASE_DATA_ROOT as _DATA_ROOT,
+    DEFAULT_BASE_OUTPUT_ROOT as _OUTPUT_ROOT,
+    DEFAULT_CACHE_ROOT as _CACHE_ROOT,
+    SUPPLY_ASSIGNMENTS_FILE as _SUPPLY_FILE,
+)
+
+_REPO_ROOT = _WorkflowPath(__file__).resolve().parents[2]
+
 from pathlib import Path
 
 import numpy as np
@@ -5,14 +22,14 @@ import pandas as pd
 import geopandas as gpd
 import matplotlib.pyplot as plt
 
-ROOT = Path("/mnt/disk3/aoolaseinde/data")
+ROOT = _WorkflowPath(_DATA_ROOT)
 
 AI_FILE = ROOT / "WaterProject/DC_CONUS_STRICT.csv"
 USGS_FILE = ROOT / "Groundwater/usco2015v2.0.csv"
 HUC_FILE = ROOT / "WaterProject/WBD_National_GPKG/WBD_National_GPKG.gpkg"
 COUNTY_FILE = ROOT / "Groundwater/tl_2019_us_county.shp"
 
-OUT = Path("final_results/figure6_huc8_water_withdrawals")
+OUT = _WorkflowPath(_OUTPUT_ROOT) / "huc8_water_withdrawals"
 OUT.mkdir(parents=True, exist_ok=True)
 
 SECTORS = {

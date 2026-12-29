@@ -59,3 +59,6 @@ __pycache__/
 /latest_ERL_results.tar.gz
 
 /data/external/
+
+# Local workflow configuration
+/config.local.json

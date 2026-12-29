@@ -54,3 +54,16 @@ def output_folder(name: str) -> str:
         DEFAULT_BASE_OUTPUT_ROOT,
         name
     )
+
+DEFAULT_CACHE_ROOT = os.environ.get(
+    "AI_BASIN_CACHE_ROOT",
+    str(ROOT / "cache")
+)
+
+SUPPLY_ASSIGNMENTS_FILE = os.environ.get(
+    "AI_BASIN_SUPPLY_FILE",
+    str(
+        Path(DEFAULT_BASE_DATA_ROOT)
+        / "derived/three_sector_pathway_assignments.csv"
+    )
+)

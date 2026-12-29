@@ -5,6 +5,23 @@ NWM Hydro-Regime Recompute + Journal Figures
 
 from __future__ import annotations
 
+import sys as _workflow_sys
+from pathlib import Path as _WorkflowPath
+
+_workflow_sys.path.insert(
+    0, str(_WorkflowPath(__file__).resolve().parents[1])
+)
+
+from common_paths import (
+    DEFAULT_BASE_DATA_ROOT as _DATA_ROOT,
+    DEFAULT_BASE_OUTPUT_ROOT as _OUTPUT_ROOT,
+    DEFAULT_CACHE_ROOT as _CACHE_ROOT,
+    SUPPLY_ASSIGNMENTS_FILE as _SUPPLY_FILE,
+)
+
+_REPO_ROOT = _WorkflowPath(__file__).resolve().parents[2]
+
+
 import os
 import argparse
 import warnings
@@ -34,12 +51,12 @@ from common_paths import DATA_FOLDERS, output_folder
 
 PROJECT_DIR = DATA_FOLDERS["nwm_hydroregime"]
 
-AI_FILE = "/mnt/disk3/aoolaseinde/data/WaterProject/DC_CONUS_STRICT.csv"
-POWER_FILE = "/mnt/disk3/aoolaseinde/data/WaterProject/Power_Unique_Site_CONUS_STRICT.xlsx"
-TRI_FILE = "/mnt/disk3/aoolaseinde/data/WaterProject/TRI_2024_Unique_Site_CONUS_STRICT.csv"
+AI_FILE = str(_WorkflowPath(_DATA_ROOT) / "WaterProject/DC_CONUS_STRICT.csv")
+POWER_FILE = str(_WorkflowPath(_DATA_ROOT) / "WaterProject/Power_Unique_Site_CONUS_STRICT.xlsx")
+TRI_FILE = str(_WorkflowPath(_DATA_ROOT) / "WaterProject/TRI_2024_Unique_Site_CONUS_STRICT.csv")
 BASINS_SHP = os.path.join(PROJECT_DIR, "hybas_na_lev08_v1c.shp")
 
-OUTDIR = "/mnt/disk3/aoolaseinde/projects/ai-basin-hydrology/final_results/hydrologic_regimes"
+OUTDIR = str(_WorkflowPath(_OUTPUT_ROOT) / "hydrologic_regimes")
 
 os.makedirs(OUTDIR, exist_ok=True)
 
@@ -245,7 +262,8 @@ print("Coordinates:", list(ds.coords))
 print("Dimensions:", dict(ds.dims))
 
 
-MAP_FILE = "/mnt/disk3/aoolaseinde/projects/ai-basin-hydrology/cache/nwm/feature_to_basin.parquet"
+MAP_FILE = str(_WorkflowPath(_CACHE_ROOT) / "nwm/feature_to_basin.parquet")
+_WorkflowPath(MAP_FILE).parent.mkdir(parents=True, exist_ok=True)
 
 if os.path.exists(MAP_FILE):
     print("Loading cached feature-to-basin map:", MAP_FILE)
@@ -326,10 +344,10 @@ print("Selected reaches:", len(sel_features))
 print("Subsetting NWM streamflow in batches...")
 
 BATCH_SIZE = 250
-BATCH_DIR = "/mnt/disk3/aoolaseinde/projects/ai-basin-hydrology/cache/nwm/metric_batches"
+BATCH_DIR = str(_WorkflowPath(_CACHE_ROOT) / "nwm/metric_batches")
 os.makedirs(BATCH_DIR, exist_ok=True)
 
-HYDRO_OUT = "/mnt/disk3/aoolaseinde/projects/ai-basin-hydrology/cache/nwm/basin_hydrologic_metrics.csv"
+HYDRO_OUT = str(_WorkflowPath(_CACHE_ROOT) / "nwm/basin_hydrologic_metrics.csv")
 
 if (not RECOMPUTE_NWM) and os.path.exists(HYDRO_OUT) and os.path.getsize(HYDRO_OUT) > 0:
     print(f"Using cached hydrologic metrics: {HYDRO_OUT}")

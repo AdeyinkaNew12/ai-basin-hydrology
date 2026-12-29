@@ -5,6 +5,23 @@ Compare AI, Power, and TRI facilities across HUC2 regions using
 river proximity, hydrologic metrics, water stress, and public-supply sources.
 """
 
+import sys as _workflow_sys
+from pathlib import Path as _WorkflowPath
+
+_workflow_sys.path.insert(
+    0, str(_WorkflowPath(__file__).resolve().parents[1])
+)
+
+from common_paths import (
+    DEFAULT_BASE_DATA_ROOT as _DATA_ROOT,
+    DEFAULT_BASE_OUTPUT_ROOT as _OUTPUT_ROOT,
+    DEFAULT_CACHE_ROOT as _CACHE_ROOT,
+    SUPPLY_ASSIGNMENTS_FILE as _SUPPLY_FILE,
+)
+
+_REPO_ROOT = _WorkflowPath(__file__).resolve().parents[2]
+
+
 from pathlib import Path
 import warnings
 
@@ -27,31 +44,17 @@ warnings.filterwarnings("ignore")
 # PATHS
 # ============================================================
 
-ROOT = Path(
-    "/mnt/disk3/aoolaseinde/projects/ai-basin-hydrology"
-)
+ROOT = _REPO_ROOT
 
 HYDRO_MASTER = (
-    ROOT
-    / "final_results/hydrologic_regimes"
-    / "basin_master_presence_hydro.csv"
+    _WorkflowPath(_OUTPUT_ROOT) / "hydrologic_regimes/basin_master_presence_hydro.csv"
 )
 
-HYBAS = Path(
-    "/mnt/disk3/aoolaseinde/data/Groundwater/"
-    "hybas_na_lev08_v1c.shp"
-)
+HYBAS = _WorkflowPath(_DATA_ROOT) / "Groundwater/hybas_na_lev08_v1c.shp"
 
-HUC = Path(
-    "/mnt/disk3/aoolaseinde/data/WaterProject/"
-    "WBD_National_GPKG/WBD_National_GPKG.gpkg"
-)
+HUC = _WorkflowPath(_DATA_ROOT) / "WaterProject/WBD_National_GPKG/WBD_National_GPKG.gpkg"
 
-RIVER_DIR = Path(
-    "/mnt/disk3/aoolaseinde/projects/"
-    "integrated_dc_water_pathways/results/"
-    "water_proximity_threshold_ord5"
-)
+RIVER_DIR = _REPO_ROOT / "data/processed/water_proximity_ord5"
 
 RIVER_FILES = {
     "AI":
@@ -68,21 +71,15 @@ RIVER_FILES = {
 }
 
 STRESS_FILE = (
-    ROOT
-    / "final_results/water_stress_analysis"
-    / "facilities_with_water_stress.csv"
+    _WorkflowPath(_OUTPUT_ROOT) / "water_stress_analysis/facilities_with_water_stress.csv"
 )
 
 SUPPLY_FILE = (
-    ROOT
-    / "results/groundwater_dc"
-    / "three_sector_pathways"
-    / "three_sector_pathway_assignments.csv"
+    _WorkflowPath(_SUPPLY_FILE)
 )
 
 OUT = (
-    ROOT
-    / "final_results/huc2_regional_comparisons"
+    _WorkflowPath(_OUTPUT_ROOT) / "huc2_regional_comparisons"
 )
 
 OUT.mkdir(
@@ -3269,7 +3266,7 @@ def build_manuscript_huc2_summary(all_tests):
 manuscript_summary = build_manuscript_huc2_summary(all_tests)
 
 MANUSCRIPT_SUMMARY_FILE = (
-    Path("final_results/huc2_regional_comparisons") / "10_MANUSCRIPT_HUC2_REGIONAL_SUMMARY.csv"
+    Path((str(_WorkflowPath(_OUTPUT_ROOT)) + '/huc2_regional_comparisons')) / "10_MANUSCRIPT_HUC2_REGIONAL_SUMMARY.csv"
 )
 
 manuscript_summary.to_csv(
