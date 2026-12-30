@@ -97,7 +97,7 @@ FILES = {
 
 OUT_PNG = os.path.join(
     OUTDIR,
-    "figure3_ecdf_water_feature_distances.png",
+    "figure4_ecdf_water_feature_distances.png",
 )
 
 

@@ -372,7 +372,7 @@ assert plotted == 20
 for extension in ["png"]:
 
     filename = ROOT / (
-        "figure4_hydrographic_associations."
+        "figure5_hydrographic_associations."
         + extension
     )
 

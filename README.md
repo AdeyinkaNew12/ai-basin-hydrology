@@ -19,12 +19,13 @@ The analysis integrates infrastructure locations, hydrographic datasets, retrosp
 
 | Figure | Analysis | Production script |
 |---|---|---|
-| Figure 1 | Regional infrastructure distribution | `figure1_huc2_facility_distribution.py` |
-| Figure 2 | Public supply source composition | `figure2_public_supply_source_composition.py` |
-| Figure 3 | Surface water proximity | `figure3_water_distance_ecdf.py` |
-| Figure 4 | Multivariable hydrographic associations | `hydrographic_modeling/run_hydrographic_workflow.py` |
-| Figure 5 | Hydrologic regimes | `figure5_hydrologic_regimes.py` |
-| Figure 6 | Basin-scale water stress | `figure6_water_stress_analysis.py` |
+| Figure 1 | Basin-matched river-distance illustration | `figure1_distance_analysis.py` |
+| Figure 2 | Regional infrastructure distribution | `figure2_huc2_facility_distribution.py` |
+| Figure 3 | Public supply source composition | `figure3_public_supply_source_composition.py` |
+| Figure 4 | Surface water proximity | `figure4_water_distance_ecdf.py` |
+| Figure 5 | Multivariable hydrographic associations | `figure5_hydrographic_associations.py` |
+| Figure 6 | Hydrologic regimes | `figure6_hydrologic_regimes.py` |
+| Figure 7 | Basin-scale water stress | `figure7_water_stress_analysis.py` |
 
 ## Analytical Framework
 
@@ -97,12 +98,14 @@ Statistical comparisons evaluate differences across infrastructure sectors, incl
         ├── common_paths.py
         ├── run_all.py
         └── analyses/
-            ├── figure1_huc2_facility_distribution.py
-            ├── figure2_public_supply_source_composition.py
-            ├── figure3_water_distance_ecdf.py
+            ├── figure1_distance_analysis.py
+            ├── figure2_huc2_facility_distribution.py
+            ├── figure3_public_supply_source_composition.py
+            ├── figure4_water_distance_ecdf.py
+            ├── figure5_hydrographic_associations.py
             ├── hydrographic_modeling/
-            ├── figure5_hydrologic_regimes.py
-            ├── figure6_water_stress_analysis.py
+            ├── figure6_hydrologic_regimes.py
+            ├── figure7_water_stress_analysis.py
             ├── huc2_regional_comparisons.py
             └── huc8_water_withdrawals.py
 
@@ -217,3 +220,26 @@ The machine-specific configuration is excluded from
 version control. See the run instructions for details.
 
 All six manuscript figures are generated in PNG format. Statistical tables and analytical CSV outputs are retained.
+
+
+### Basin-matched river-distance illustration
+
+Figure 1 uses the verified AI_231 matched pair from
+the national surface-water proximity analysis.
+
+The observed and matched random coordinates and their
+stored river distances are provided in
+`data/figure1_matched_pair.csv`.
+
+The figure script verifies watershed membership and
+reproduces the river distances using HydroBASINS Level 8
+and HydroRIVERS major rivers.
+
+Run Figure 1 independently:
+
+```bash
+python src/run_all.py --analysis distance_analysis
+```
+
+The illustration does not require refitting regression
+models or repeating the buffer-sensitivity analysis.

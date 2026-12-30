@@ -15,12 +15,13 @@
 
 | Figure | Workflow argument |
 |---|---|
-| 1 | `huc2_facility_distribution` |
-| 2 | `public_supply_source_composition` |
-| 3 | `water_distance_ecdf` |
-| 4 | `hydrographic_modeling` |
-| 5 | `hydrologic_regimes` |
-| 6 | `water_stress_analysis` |
+| 1 | `distance_analysis` |
+| 2 | `huc2_facility_distribution` |
+| 3 | `public_supply_source_composition` |
+| 4 | `water_distance_ecdf` |
+| 5 | `hydrographic_modeling` |
+| 6 | `hydrologic_regimes` |
+| 7 | `water_stress_analysis` |
 
 Run a selected workflow using:
 

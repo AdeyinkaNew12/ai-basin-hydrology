@@ -35,7 +35,7 @@ OUT_DIR = Path(os.environ.get(
 
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-OUT_PNG = OUT_DIR / "Figure_2_public_supply_source_composition.png"
+OUT_PNG = OUT_DIR / "figure3_public_supply_source_composition.png"
 
 
 # ------------------------------------------------------------

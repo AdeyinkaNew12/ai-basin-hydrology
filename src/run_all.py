@@ -14,23 +14,25 @@ ROOT = SRC_DIR.parent
 ANALYSIS_DIR = SRC_DIR / "analyses"
 
 ANALYSES = {
+    "distance_analysis":
+        "figure1_distance_analysis.py",
     "huc2_facility_distribution":
-        "figure1_huc2_facility_distribution.py",
+        "figure2_huc2_facility_distribution.py",
 
     "public_supply_source_composition":
-        "figure2_public_supply_source_composition.py",
+        "figure3_public_supply_source_composition.py",
 
     "water_distance_ecdf":
-        "figure3_water_distance_ecdf.py",
+        "figure4_water_distance_ecdf.py",
 
     "hydrographic_modeling":
-        "hydrographic_modeling/run_hydrographic_workflow.py",
+        "figure5_hydrographic_associations.py",
 
     "hydrologic_regimes":
-        "figure5_hydrologic_regimes.py",
+        "figure6_hydrologic_regimes.py",
 
     "water_stress_analysis":
-        "figure6_water_stress_analysis.py"
+        "figure7_water_stress_analysis.py"
 }
 
 SUPPORTING_ANALYSES = {
